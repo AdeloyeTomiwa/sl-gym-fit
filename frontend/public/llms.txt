@@ -1,0 +1,21 @@
+# SL Gym/FIT
+
+SL Gym/FIT is a Nigerian gym membership and operations platform.
+
+## Public website
+
+- Home: https://slgymfit.alwaysdata.net/
+- About: https://slgymfit.alwaysdata.net/about
+- Branches: https://slgymfit.alwaysdata.net/branches
+- Membership plans: https://slgymfit.alwaysdata.net/plans
+- Classes: https://slgymfit.alwaysdata.net/classes
+- Trainers: https://slgymfit.alwaysdata.net/trainers
+- Personal training: https://slgymfit.alwaysdata.net/personal-training
+- FAQ: https://slgymfit.alwaysdata.net/faq
+- Contact: https://slgymfit.alwaysdata.net/contact
+- Privacy policy: https://slgymfit.alwaysdata.net/privacy
+- Terms and conditions: https://slgymfit.alwaysdata.net/terms
+- Cookie policy: https://slgymfit.alwaysdata.net/cookies
+- Refund policy: https://slgymfit.alwaysdata.net/refund-policy
+
+Public branch, membership, trainer and class information is served from the application database. Prices shown by the website come from the backend. Authenticated member and administrator pages are private and should not be indexed.

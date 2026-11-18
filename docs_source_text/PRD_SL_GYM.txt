@@ -1,0 +1,579 @@
+SL_
+Gym
+ Management & Membership Web Platform 
+-
+ PRD
+1. Product Overview
+A Nigeria-focused gym membership and operations platform inspired by the information architecture and customer journey of large Nigerian fitness chains such as 
+i
+-Fitness, while using original branding, copy, visuals and UI components.
+The platform supports:
+* Public gym discovery and branch browsing
+* Membership plan comparison and online signup
+* Secure Nigerian payments
+* Member accounts and digital membership status
+* Class schedules and bookings
+* Personal training
+* Attendance/check-in
+* Membership freeze/extension workflows
+* Guest passes
+* Notifications
+* Admin/branch operations
+* Revenue, membership and attendance analytics
+> Design principle: reproduce the useful product experience and workflows, not proprietary logos, copyrighted assets, exact copy or a pixel-for-pixel clone.
+2. Reference Product Research
+The current 
+i
+-Fitness public website exposes branch discovery, location-specific membership plans, all-day access, group classes, guest-pass benefits, freeze requests, personal trainers and class schedules. 
+Some branches have location-specific pricing and access rules. The public site also presents multiple plan durations such as monthly, quarterly and yearly memberships.
+For this project, these patterns become configurable platform features rather than hard-coded business rules.
+3. Problem Statement
+Many gyms still manage memberships, payments, attendance, classes and customer communication through disconnected systems, spreadsheets and manual processes.
+Members need one place to:
+1. Find a suitable branch.
+2. Compare plans.
+3. Register.
+4. Pay online.
+5. Access membership information.
+6. View classes.
+7. Track attendance.
+8. Manage freezes, guests and personal training.
+Gym operators need one back-office system to manage:
+* Members
+* Branches
+* Plans
+* Subscriptions
+* Payments
+* Trainers
+* Classes
+* Attendance
+* Promotions
+* Reports
+* Staff permissions
+4. Goals
+Primary goals
+* Convert website visitors into paying members.
+* Make membership purchase possible without visiting a branch.
+* Give members a self-service portal.
+* Centralize gym operations.
+* Automate payment verification and membership activation.
+* Provide real-time operational visibility.
+Success metrics
+* Signup completion rate
+* Payment success rate
+* Membership activation time
+* Monthly recurring revenue
+* Active members
+* Membership renewal rate
+* Class utilization
+* Average visits/member/month
+* Freeze requests processed within SLA
+* Failed payment recovery rate
+5. Non-Goals for MVP
+* Full nutrition marketplace
+* Wearable-device integrations
+* AI workout generation
+* Native iOS/Android applications
+* Payroll
+* Inventory/accounting ERP
+* Biometric hardware integration beyond an adapter interface
+6. User Roles
+Visitor
+Can browse branches, plans, classes, trainers and FAQs.
+Member
+Can manage profile, membership, payments, attendance, classes, guest passes and freeze requests.
+Trainer
+Can view assigned members, classes and training sessions.
+Branch Manager
+Can manage branch-level members, attendance, classes and operational reports.
+Finance/Admin
+Can manage payments, refunds, invoices, plans and financial reports.
+Super Admin
+Full system access, configuration and audit access.
+7. Core User Journeys
+Journey A — New Membership
+Landing Page
+→ Find Branch
+→ Select Branch
+→ Compare Plans
+→ Select Plan
+→ Create Account
+→ Complete Member Profile
+→ Review Order
+→ Pay
+→ Payment Verification
+→ Membership Activated
+→ Welcome Dashboard
+Journey B — Returning Member
+Login
+→ Dashboard
+→ Active Membership
+→ View Expiry
+→ Renew
+→ Payment
+→ Renewal Confirmed
+Journey C — Class Booking
+Dashboard
+→ Classes
+→ Select Branch
+→ Select Date
+→ Select Class
+→ Class Details
+→ Book
+→ Confirmation
+→ Calendar/Upcoming Classes
+Journey D — Check-in
+Membership ID
+→ Check-in validation
+→ Active membership check
+→ Branch access rule check
+→ Attendance record
+→ Successful check-in
+Journey E — Freeze
+Membership
+→ Request Freeze
+→ Select dates
+→ Reason
+→ Submit
+→ Admin review
+→ Approved/Rejected
+→ Membership dates adjusted if approved
+Journey F — Guest Pass
+Membership
+→ Guest Passes
+→ Select unused pass
+→ Enter guest details
+→ Generate pass/QR
+→ Guest arrives
+→ Front desk validates
+→ Guest attendance recorded
+8. Public Website
+8.1 Home
+Sections:
+* Hero with primary CTA: Join Now
+* Find a 
+Gym
+* Membership plans
+* Fitness programs/classes
+* Personal training
+* Why choose us
+* Branches
+* Testimonials
+* Promotions
+* FAQ
+* Footer
+8.2 Branch Directory
+Features:
+* Search
+* City filter
+* Area filter
+* Map/list presentation
+* Opening hours
+* Branch facilities
+* Available plans
+* Class timetable
+* Trainers
+* Join CTA
+8.3 Branch Details
+Display:
+* Branch name
+* Address
+* Opening hours
+* Photos
+* Facilities
+* Trainers
+* Classes
+* Membership plans
+* Branch-specific rules
+* Contact information
+8.4 Pricing
+Plan cards:
+* Monthly
+* Quarterly
+* Annual
+* Optional custom durations
+Each plan supports:
+* Price
+* Joining fee
+* Access scope
+* Guest allowance
+* Freeze allowance
+* Included classes
+* Promotions
+* Terms
+All prices and benefits are configurable by admin.
+9. Authentication
+Screens:
+* Login
+* Register
+* Email/phone verification
+* Forgot password
+* Reset password
+* Logout
+* Session expiry
+Recommended authentication:
+* Email + password
+* Optional phone OTP
+* JWT access/refresh tokens
+* Secure password hashing
+* Role-based authorization
+10. Member Portal
+Dashboard
+Show:
+* Greeting
+* Membership status
+* Current plan
+* Expiry date
+* Days remaining
+* Quick check-in
+* Upcoming classes
+* Recent attendance
+* Outstanding payment
+* Guest passes
+* Personal training
+* Notifications
+Membership
+* Current plan
+* Start/end date
+* Status
+* Branch access
+* Renewal
+* Freeze request
+* Membership history
+* Digital membership card
+Payments
+* Pay outstanding balance
+* Payment history
+* Receipt/invoice
+* Payment status
+* Failed payment 
+retry
+Classes
+* Weekly timetable
+* Branch filter
+* Class type filter
+* Trainer
+* Time
+* Capacity
+* Book/cancel
+* Upcoming bookings
+Attendance
+* Visit history
+* Monthly visit count
+* Last visit
+* Check-in/check-out
+* Attendance trends
+Personal Training
+* Trainer directory
+* Trainer profile
+* Session packages
+* Purchased sessions
+* Remaining sessions
+* Session booking
+* Session history
+Profile
+* Name
+* Photo
+* Email
+* Phone
+* Date of birth
+* Emergency contact
+* Preferred branch
+* Fitness goals
+* Account settings
+11. Admin Portal
+Dashboard
+KPIs:
+* Active members
+* New members
+* Expiring memberships
+* Revenue
+* Failed payments
+* Today’s check-ins
+* Class attendance
+* Freeze requests
+Charts:
+* Revenue trend
+* Membership growth
+* Attendance trend
+* Plan distribution
+* Branch performance
+Member Management
+Actions:
+* Search
+* Filter
+* Create
+* View
+* Edit
+* Suspend
+* Reactivate
+* Renew
+* Freeze
+* Assign branch
+* View payments
+* View attendance
+* View audit history
+Membership Management
+* Create plans
+* Edit plans
+* Set branch availability
+* Set prices
+* Set joining fees
+* Set guest limits
+* Set freeze rules
+* Set access rules
+* Promotions
+Branch Management
+* Branch CRUD
+* Address
+* Coordinates
+* Opening hours
+* Facilities
+* Capacity
+* Available plans
+* Class timetable
+* Trainers
+Class Management
+* Create class
+* Schedule recurring class
+* Assign trainer
+* Set capacity
+* Cancel/reschedule
+* View bookings
+* Attendance
+Trainer Management
+* Trainer profile
+* Certifications
+* Branch assignment
+* Availability
+* Classes
+* PT sessions
+* Performance metrics
+Payments
+* Transactions
+* Status
+* Gateway reference
+* Member
+* Plan
+* Amount
+* Refund
+* Reconciliation
+* Export
+Reports
+* Revenue
+* New memberships
+* Renewals
+* Churn
+* Attendance
+* Class utilization
+* Branch performance
+* Trainer performance
+* Payment reconciliation
+12. Payment Requirements
+Use a Nigerian payment gateway such as 
+Paystack
+.
+Payment flow:
+1. Backend creates payment transaction.
+2. Frontend redirects/opens gateway.
+3. Gateway processes payment.
+4. Gateway sends webhook.
+5. Backend validates webhook signature.
+6. Backend verifies transaction with gateway.
+7. Transaction becomes successful.
+8. Membership/subscription is activated.
+9. Receipt is generated.
+10. Member receives confirmation.
+Never activate membership based solely on frontend redirect success.
+Support:
+* Card
+* Bank transfer
+* USSD where available
+* Other gateway-supported methods
+13. Membership Rules Engine
+Membership plans must be data-driven.
+Example configuration:
+json
+{
+  "duration": 30,
+  "
+joiningFee
+": 31687,
+  "
+guestPassesPerMonth
+": 0,
+  "
+freezeEnabled
+": true,
+  "
+freezeMinDays
+": 5,
+  "
+freezeMaxDays
+": 20,
+  "
+allDayAccess
+": true,
+  "
+classAccess
+": true,
+  "
+branchScope
+": "single"
+}
+Do not hard-code prices into React components.
+14. Check-In
+MVP options:
+* Member ID search
+* QR code
+* QR scanner at reception
+Validation:
+* Member exists
+* Account active
+* Subscription active
+* Branch allowed
+* Not suspended
+* Check-in cooldown
+* Guest/pass rules where applicable
+Record:
+* 
+member
+* 
+branch
+* 
+timestamp
+* check-in method
+* staff/device
+* 
+status
+15. Notifications
+Channels:
+* In-app
+* Email
+* SMS/WhatsApp adapter in future
+Events:
+* Registration
+* Payment success
+* Payment failure
+* Membership expiring
+* Membership expired
+* Class booking
+* Class reminder
+* Freeze approval
+* Guest pass created
+* Password reset
+16. Data Entities
+Core entities:
+* User
+* Role
+* 
+MemberProfile
+* Branch
+* 
+MembershipPlan
+* Membership
+* Payment
+* Invoice
+* Class
+* 
+ClassBooking
+* Trainer
+* 
+TrainingPackage
+* 
+TrainingSession
+* Attendance
+* 
+GuestPass
+* 
+FreezeRequest
+* Promotion
+* Notification
+* 
+AuditLog
+17. Non-Functional Requirements
+Security
+* HTTPS
+* Password hashing
+* JWT rotation
+* RBAC
+* Input validation
+* Rate limiting
+* CSRF protection where applicable
+* Secure HTTP headers
+* Webhook signature validation
+* Audit logs
+* Least-privilege access
+Performance
+* API p95 target < 500ms for normal CRUD operations
+* Paginate large tables
+* Lazy-load dashboard charts
+* Cache read-heavy branch/plan data
+Availability
+* Automated backups
+* Health checks
+* Centralized logging
+* Error monitoring
+* Graceful gateway failure handling
+Privacy
+Handle personal data according to applicable Nigerian privacy requirements, including NDPA obligations where applicable.
+18. MVP Release
+Phase 1
+* Public website
+* Branches
+* Plans
+* Registration/login
+* Member dashboard
+* 
+Paystack
+ payments
+* Membership activation
+* Admin dashboard
+* Member management
+Phase 2
+* Classes
+* Booking
+* Attendance
+* QR check-in
+* Trainers
+* PT
+Phase 3
+* Freeze workflow
+* Guest passes
+* Promotions
+* Advanced analytics
+* Notifications
+* Automated renewal reminders
+Phase 4
+* Multi-branch optimization
+* WhatsApp/SMS integrations
+* Biometric/device adapters
+* Mobile application
+* Advanced loyalty features
+19. Acceptance Criteria
+A feature is accepted when:
+* UI is responsive.
+* API validation exists.
+* Authorization is enforced.
+* Database transaction integrity is maintained.
+* Loading, empty and error states exist.
+* Audit requirements are satisfied.
+* Relevant automated tests pass.
+* Payment flows are tested using gateway test mode.
+* Critical user journeys work end-to-end.
+2
+0
+. Definition of Done
+The product is ready for production when:
+* Member registration works.
+* Admin management works.
+* Payment webhook verification works.
+* Membership activation is transactionally safe.
+* Members can see valid membership status.
+* Branch access rules are enforced.
+* Classes and attendance work.
+* RBAC is enforced.
+* Audit logs exist for sensitive operations.
+* Database backups are automated.
+* Monitoring and error reporting are configured.
+* Production secrets are not stored in source control.

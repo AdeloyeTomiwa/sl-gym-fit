@@ -1,0 +1,99 @@
+SL_GYM 
+Architecture Essentials
+Project
+Nigeria-focused gym management and membership platform inspired by modern fitness platforms.
+Stack
+* Frontend: React + Tailwind CSS
+* Backend: Python Flask REST API
+* Database: MySQL 8
+* Cache/Jobs: Redis + Celery/RQ
+* Payments: 
+Paystack
+* Storage: S3-compatible object storage
+* Analytics: 
+Metabase
+* Deployment target: AWS
+Architecture
+Use a modular monolith initially.
+text
+Browser
+  ↓
+React.js
+  ↓ HTTPS/REST
+Flask API
+  ↓
+Service Layer
+  ↓
+Repository/ORM
+  ↓
+MySQL
+Redis is used for caching, rate limiting, idempotency and background jobs.
+Backend Rules
+* Keep routes/controllers thin.
+* Business logic belongs in services.
+* Database access belongs in repositories/data-access modules.
+* Validate all external input.
+* Enforce authorization server-side.
+* Use database transactions for multi-step state changes.
+* Version APIs under /
+api
+/v1.
+Payment Rules
+* Never trust frontend payment success.
+* Validate 
+Paystack
+ webhooks.
+* Verify transactions server-side.
+* Make webhook processing idempotent.
+* Store gateway references.
+* Activate memberships only after verified successful payment.
+Data Rules
+* Prices and membership benefits are database-driven.
+* Support multiple branches.
+* Avoid hard-coded branch or plan rules.
+* Use foreign keys and appropriate indexes.
+* Store files in object storage; store only keys/URLs in MySQL.
+* Record sensitive administrative changes in audit logs.
+Frontend Rules
+* Use feature-based architecture.
+* Use 
+TanStack
+ Query for server state.
+* Reuse design-system components.
+* Provide loading, empty, success and error states.
+* Protect member/admin routes.
+* Do not duplicate backend business rules in the UI.
+Security
+* Hash passwords with Argon2 or 
+bcrypt
+.
+* Use secure token/cookie practices.
+* Apply RBAC.
+* Rate-limit sensitive endpoints.
+* Validate uploads.
+* Protect secrets with environment variables/secrets management.
+* Never commit credentials.
+* Use HTTPS in production.
+Testing
+Prioritize:
+1. Authentication and authorization
+2. Membership lifecycle
+3. Payment/webhook processing
+4. Attendance/check-in
+5. Class booking/capacity
+6. Admin permissions
+7. Critical end-to-end journeys
+Deployment
+Target:
+text
+Route 53 → CloudFront → Web
+API → Load Balancer → Flask containers
+Flask → RDS MySQL
+Flask → 
+ElastiCache
+ Redis
+Files → S3
+Logs → CloudWatch
+Secrets → Secrets Manager
+Core Principle
+Prefer a simple, maintainable modular monolith over premature microservices.

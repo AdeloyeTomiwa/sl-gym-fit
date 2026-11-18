@@ -1,0 +1,2177 @@
+SL_
+Gym
+ Management Platform 
+-
+ Architecture
+1. Architecture Summary
+Recommended architecture:
+text
+ 
+                         ┌──────────────────────┐
+ 
+                         
+│
+      Browser         
+│
+ 
+                         
+│
+ React UI   
+│
+ 
+                         
+└──────────
+┬
+───────────┘
+ 
+                                    
+│
+ HTTPS
+ 
+                                    
+▼
+ 
+                         
+┌──────────────────────┐
+ 
+                         
+│
+ API / Reverse 
+Proxy  
+│
+ 
+                         
+└──────────
+┬
+───────────┘
+ 
+                                    
+│
+ 
+                                    
+▼
+ 
+                    
+┌──
+─────────────────────────────┐
+ 
+                    
+│
+        Flask REST API         
+│
+ 
+                    
+│
+                               
+│
+ 
+                    
+│
+ Auth | Members | Memberships 
+│
+ 
+                    
+│
+ Payments | Classes | Admin   
+│
+ 
+                    │ Attendance | Reports         │
+ 
+                    
+└──────────────
+┬
+────────────────┘
+ 
+                                   
+│
+ 
+                
+┌──────────────────
+┼
+──────────────────┐
+ 
+                
+▼
+                  
+▼
+                  
+▼
+ 
+        
+┌──
+────────────┐   ┌──────────────┐   ┌──────────────┐
+ 
+        
+│
+    MySQL     
+│
+   
+│
+    Redis     
+│
+   
+│
+ Object Store 
+│
+ 
+        
+│
+ Primary DB   
+│
+   
+│
+ Cache/Jobs   
+│
+   
+│
+ Images/
+files  
+│
+ 
+        
+└──────────────┘
+   
+└──────────────┘
+   
+└──────────────┘
+ 
+                                   │
+ 
+                                   
+▼
+ 
+                         
+┌──────────────────────┐
+ 
+                         
+│
+ Background Workers   
+│
+ 
+                         
+│
+ Celery/RQ            
+│
+ 
+                         
+└──────────
+┬
+─────────
+──┘
+ 
+                                    
+│
+ 
+             
+┌──────────────────────
+┼
+─────────────────────┐
+ 
+             
+▼
+                      
+▼
+                     
+▼
+ 
+        
+┌───────────┐
+          
+┌───────────┐
+        
+┌────────────┐
+ 
+        
+│
+ 
+Paystack
+  
+│
+          │ Email/SMS  │        │ Analytics  │
+ 
+        
+│
+ 
+Payments  
+│
+          
+│
+ Provider   
+│
+        
+│
+ / 
+Metabase
+ 
+│
+ 
+        
+└───────────┘
+          
+└───────────┘
+        
+└────────────┘
+ 
+2. Recommended Stack
+Frontend
+●
+React
+●
+Tailwind CSS
+●
+TanStack
+ Query
+●
+React Hook Form
+●
+Zod
+●
+Recharts
+●
+QR code library
+Recommended choice for a production website:
+ 
+React.Js
+Backend
+●
+Python
+●
+Flask
+●
+Flask-
+SQLAlchemy
+●
+Flask-Migrate
+●
+Flask-JWT-Extended
+●
+Marshmallow or 
+Pydantic
+●
+Celery/RQ
+●
+Redis
+Database
+●
+MySQL 8
+Infrastructure
+●
+AWS
+●
+CloudFront
+●
+S3
+●
+Application Load Balancer
+●
+ECS/
+Fargate
+ or EC2
+●
+RDS MySQL
+●
+ElastiCache
+ Redis
+●
+CloudWatch
+For a smaller MVP, the same application can initially run on a simpler managed deployment and migrate to AWS as traffic grows.
+3. 
+Monorepo
+ Structure
+text
+ 
+gym-platform/
+ ├
+──
+ apps/
+ 
+│
+   
+├
+──
+ web/
+ 
+│
+   
+│
+   
+├
+──
+ app/
+ 
+│
+   
+│
+   
+├
+──
+ components/
+ 
+│
+   
+│
+   
+├
+──
+ features/
+ 
+│
+   
+│
+   
+├
+── hooks/
+ 
+│
+   
+│
+   
+├
+──
+ lib/
+ 
+│
+   
+│
+   
+├
+──
+ services/
+ 
+│
+   
+│
+   
+├
+──
+ types/
+ 
+│
+   
+│
+   
+└──
+ public/
+ 
+│
+   
+│
+ 
+│
+   
+└──
+ 
+api
+/
+ 
+│
+       
+├
+──
+ app/
+ 
+│
+       
+│
+   
+├
+──
+ __init__.py
+ 
+│
+       
+│
+   
+├
+──
+ config.py
+ 
+│
+       
+│
+   
+├
+──
+ extensions.py
+ 
+│
+       
+│
+   
+├
+──
+ middleware/
+ 
+│
+       
+│
+   
+├
+──
+ common/
+ 
+│
+       
+│
+   
+├
+──
+ modules/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ auth/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ users/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ members/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ branches/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ plans/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ memberships/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ payments/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ classes/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ attendance/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ trainers/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ 
+personal_training
+/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ guests/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ freezes/
+ 
+│
+       
+│
+   
+│
+   
+├
+──
+ notifications/
+ 
+│
+       
+│
+   
+│
+   
+└──
+ reports/
+ 
+│
+       
+│
+   
+├
+──
+ models/
+ 
+│
+       │   └── tasks/
+ 
+│
+       
+├
+──
+ migrations/
+ 
+│
+       
+├
+──
+ tests/
+ 
+│
+       
+└──
+ run.py
+ 
+│
+ ├
+──
+ packages/
+ 
+│
+   
+├
+──
+ types/
+ 
+│
+   
+└──
+ 
+ui
+/
+ 
+│
+ ├
+──
+ infra/
+ 
+│
+   
+├
+──
+ docker/
+ 
+│
+   
+├
+──
+ 
+nginx
+/
+ 
+│
+   
+└──
+ terraform/
+ 
+│
+ ├
+──
+ docs/
+ 
+│
+   
+├
+──
+ PRD.md
+ 
+│
+   
+└──
+ ARCHITECTURE.md
+ 
+│
+ ├
+─
+─
+ .
+env
+.example
+ ├
+── docker-
+compose.yml
+ 
+└──
+ README.md
+ 
+4. Backend Architecture
+Use a modular monolith initially.
+text
+ 
+HTTP Request
+ 
+    
+↓
+ 
+Route
+ 
+    
+↓
+ 
+Schema Validation
+ 
+    
+↓
+ 
+Authorization
+ 
+    
+↓
+ 
+Service Layer
+ 
+    
+↓
+ 
+Repository / ORM
+ 
+    
+↓
+ 
+MySQL
+ 
+Avoid putting business logic inside route functions.
+Example:
+text
+ 
+payments/routes.py
+ 
+       
+↓
+ 
+payments/service.py
+ 
+       
+↓
+ 
+payments/repository.py
+ 
+       
+↓
+ 
+models/payment.py
+ 
+5. API Structure
+Base URL:
+text
+ 
+/
+api
+/v1
+ 
+Authentication
+text
+ 
+POST   /auth/register
+ 
+POST   /auth/login
+ 
+POST   /auth/refresh
+ 
+POST   /auth/logout
+ 
+POST   /auth/forgot-password
+ 
+POST   /auth/reset-password
+ 
+GET    /auth/me
+ 
+Branches
+text
+ 
+GET    /branches
+ 
+GET    /branches/{id}
+ 
+POST   /admin/branches
+ 
+PATCH  /
+admin/branches/{id}
+ 
+DELETE /admin/branches/{id}
+ 
+Plans
+text
+ 
+GET    /plans
+ 
+GET    /plans/{id}
+ 
+POST   /admin/plans
+ 
+PATCH  /
+admin/plans/{id}
+ 
+DELETE /admin/plans/{id}
+ 
+Memberships
+text
+ 
+GET    /memberships/me
+ 
+POST   /memberships
+ 
+POST   /memberships/{id}/renew
+ 
+POST   /memberships/{id}/freeze
+ 
+GET    /memberships/history
+ 
+Payments
+text
+ 
+POST   /payments/initialize
+ 
+GET    /payments/{reference}
+ 
+POST   /payments/verify
+ 
+POST   /webhooks/
+paystack
+ 
+GET    /payments/me
+ 
+POST   /admin/payments/{id}/refund
+ 
+Classes
+text
+ 
+GET    /classes
+ 
+GET    /classes/{id}
+ 
+POST   /classes/{id}/book
+ 
+DELETE /classes/{id}/booking
+ 
+GET    /classes/me/upcoming
+ 
+Attendance
+text
+ 
+POST   /attendance/check-in
+ 
+POST   /attendance/check-out
+ 
+GET    /attendance/me
+ 
+GET    /admin/attendance
+ 
+Members
+text
+ 
+GET    /admin/members
+ 
+GET    /admin/members/{id}
+ 
+POST   /admin/members
+ 
+PATCH  /
+admin/members/{id}
+ 
+POST   /admin/members/{id}/suspend
+ 
+POST   /admin/members/{id}/reactivate
+ 
+6. Database Design
+Core relationship model:
+text
+ 
+User
+ 
+ 
+└──
+ 
+MemberProfile
+ 
+       
+└──
+ Membership
+ 
+             
+├
+──
+ 
+MembershipPlan
+ 
+             
+├
+──
+ Branch
+ 
+             
+└──
+ Payments
+  
+Branch
+ 
+ 
+├
+──
+ Classes
+ 
+ 
+├
+──
+ Trainers
+ 
+ 
+└──
+ 
+MembershipPlans
+  
+Class
+ 
+ 
+├
+──
+ Trainer
+ 
+ 
+├
+──
+ Branch
+ 
+ 
+└──
+ 
+ClassBookings
+ 
+          
+└──
+ Member
+  
+Member
+ 
+ 
+├
+──
+ Attendance
+ 
+ 
+├
+──
+ 
+GuestPasses
+ 
+ 
+├
+──
+ 
+FreezeRequests
+ 
+ 
+├
+──
+ 
+TrainingSessions
+ 
+ 
+└──
+ Payments
+ 
+7. Core Tables
+users
+text
+ 
+id
+ 
+email
+ 
+phone
+ 
+password_hash
+ 
+role_id
+ 
+status
+ 
+email_verified_at
+ 
+created_at
+ 
+updated_at
+ 
+roles
+text
+ 
+id
+ 
+name
+ 
+member_profiles
+text
+ 
+id
+ 
+user_id
+ 
+first_name
+ 
+last_name
+ 
+date_of_birth
+ 
+gender
+ 
+photo_url
+ 
+emergency_contact_name
+ 
+emergency_contact_phone
+ 
+preferred_branch_id
+ 
+fitness_goal
+ 
+created_at
+ 
+updated_at
+ 
+branches
+text
+ 
+id
+ 
+name
+ 
+slug
+ 
+address
+ 
+city
+ 
+state
+ 
+latitude
+ 
+longitude
+ 
+phone
+ 
+email
+ 
+status
+ 
+created_at
+ 
+updated_at
+ 
+membership_plans
+text
+ 
+id
+ 
+name
+ 
+slug
+ 
+duration_days
+ 
+price
+ 
+joining_fee
+ 
+guest_passes
+ 
+freeze_enabled
+ 
+freeze_min_days
+ 
+freeze_max_days
+ 
+all_day_access
+ 
+class_access
+ 
+branch_scope
+ 
+status
+ 
+created_at
+ 
+updated_at
+ 
+memberships
+text
+ 
+id
+ 
+member_id
+ 
+plan_id
+ 
+branch_id
+ 
+status
+ 
+start_date
+ 
+end_date
+ 
+auto_renew
+ 
+created_at
+ 
+updated_at
+ 
+payments
+text
+ 
+id
+ 
+member_id
+ 
+membership_id
+ 
+reference
+ 
+gateway
+ 
+amount
+ 
+currency
+ 
+status
+ 
+payment_type
+ 
+gateway_response
+ 
+paid_at
+ 
+created_at
+ 
+updated_at
+ 
+classes
+text
+ 
+id
+ 
+branch_id
+ 
+trainer_id
+ 
+name
+ 
+description
+ 
+start_time
+ 
+end_time
+ 
+capacity
+ 
+status
+ 
+recurrence_rule
+ 
+created_at
+ 
+updated_at
+ 
+class_bookings
+text
+ 
+id
+ 
+class_id
+ 
+member_id
+ 
+status
+ 
+booked_at
+ 
+cancelled_at
+ 
+attendance
+text
+ 
+id
+ 
+member_id
+ 
+branch_id
+ 
+check_in_at
+ 
+check_out_at
+ 
+method
+ 
+device_id
+ 
+status
+ 
+trainers
+text
+ 
+id
+ 
+user_id
+ 
+branch_id
+ 
+bio
+ 
+specialties
+ 
+certifications
+ 
+status
+ 
+freeze_requests
+text
+ 
+id
+ 
+membership_id
+ 
+requested_start
+ 
+requested_end
+ 
+reason
+ 
+status
+ 
+reviewed_by
+ 
+reviewed_at
+ 
+guest_passes
+text
+ 
+id
+ 
+membership_id
+ 
+guest_name
+ 
+guest_phone
+ 
+valid_from
+ 
+valid_until
+ 
+status
+ 
+qr_token
+ 
+used_at
+ 
+audit_logs
+text
+ 
+id
+ 
+actor_user_id
+ 
+action
+ 
+entity_type
+ 
+entity_id
+ 
+old_values
+ 
+new_values
+ 
+ip_address
+ 
+user_agent
+ 
+created_at
+ 
+8. Payment Architecture
+Never trust the browser to determine payment success.
+text
+ 
+Browser
+ 
+   
+│
+ 
+   
+│
+ initialize
+ 
+   
+▼
+ 
+Flask API
+ 
+   
+│
+ 
+   
+│
+ create transaction
+ 
+   
+▼
+ 
+Paystack
+ 
+   
+│
+ 
+   
+├
+──────────────
+►
+ Browser callback
+ 
+   
+│
+ 
+   
+└──────────────
+►
+ Webhook
+ 
+                         
+│
+ 
+                         
+▼
+ 
+                    Flask API
+ 
+                         
+│
+ 
+                  verify transaction
+ 
+                         
+│
+ 
+                         
+▼
+ 
+                      MySQL
+ 
+                         
+│
+ 
+              
+┌──────────
+┴
+──────────┐
+ 
+              
+▼
+                     
+▼
+ 
+       Payment = SUCCESS     Membership = ACTIVE
+ 
+Webhook requirements:
+●
+Verify signature.
+●
+Make processing idempotent.
+●
+Store gateway reference.
+●
+Verify transaction server-side.
+●
+Use database transaction.
+●
+Never create duplicate membership records.
+●
+Log gateway response safely without storing sensitive payment credentials.
+9. Membership Activation Transaction
+Pseudo-flow:
+text
+ 
+BEGIN TRANSACTION
+  
+1. Find payment by gateway reference.
+ 
+2. If already successful, return success.
+ 
+3. Verify gateway transaction.
+ 
+4. Mark payment successful.
+ 
+5. Create or update membership.
+ 
+6. Calculate start/end dates.
+ 
+7. Apply promotion/discount.
+ 
+8. Generate invoice.
+ 
+9. Create audit log.
+  
+COMMIT
+ 
+10. Authorization
+RBAC:
+text
+ 
+SUPER_ADMIN
+ 
+ADMIN
+ 
+FINANCE
+ 
+BRANCH_MANAGER
+ 
+TRAINER
+ 
+MEMBER
+ 
+FRONT_DESK
+ 
+Example permission matrix:
+|Capability     |
+Member|Trainer
+ |Front 
+Desk|Manager|Finance|Admin
+|
+ 
+|---------------|-----:|-------:|---------:|------:|------:|----:|
+ 
+|Own profile    |
+✓
+     |
+✓
+       |
+✓
+         |
+✓
+      |
+✓
+      |
+✓
+    |
+ 
+|Check-in       |
+✓
+     |
+✓
+       |
+✓
+         |
+✓
+      |-      |
+✓
+    |
+ 
+|View members   |-     |Assigned|
+✓
+         |
+✓
+      |Limited|
+✓
+    |
+ 
+|Edit plans     |-     |-       |-         |Limited|-      |
+✓
+    |
+ 
+|Refund payment |-     |-       |-         |-      |
+✓
+      |
+✓
+    |
+ 
+|Manage branches|-     |-       |-         |Limited|-      |
+✓
+    |
+ 
+|Reports        |Own   |Own     |Branch    |Branch |
+Finance|
+All
+  |
+11. Frontend Architecture
+Feature-based organization:
+text
+ 
+features/
+ ├
+──
+ auth/
+ ├
+──
+ membership/
+ ├
+──
+ payments/
+ ├
+──
+ classes/
+ ├
+──
+ attendance/
+ ├
+──
+ profile/
+ ├
+──
+ branches/
+ ├
+──
+ trainers/
+ 
+└──
+ admin/
+ 
+Each feature should contain:
+text
+ 
+feature/
+ ├
+──
+ components/
+ ├
+──
+ hooks/
+ ├
+──
+ 
+api.ts
+ ├
+──
+ 
+schemas.ts
+ ├
+──
+ 
+types.ts
+ 
+└
+── 
+utils.ts
+ 
+12. Frontend Routing
+text
+ 
+/
+ ├
+──
+ /branches
+ ├
+──
+ /branches/[slug]
+ ├
+──
+ /pricing
+ ├
+──
+ /login
+ ├
+──
+ /register
+ ├
+──
+ /checkout
+ ├
+──
+ /payment/success
+ ├
+──
+ /payment/failed
+ 
+│
+ ├
+──
+ /member
+ 
+│
+   
+├
+──
+ /dashboard
+ 
+│
+   
+├
+──
+ /membership
+ 
+│
+   
+├
+──
+ /payments
+ 
+│
+   
+├
+──
+ /classes
+ 
+│
+   
+├
+──
+ /attendance
+ 
+│
+   
+├
+──
+ /training
+ 
+│
+   
+├
+──
+ /guests
+ 
+│
+   
+├
+──
+ /notifications
+ 
+│
+   
+└──
+ /settings
+ 
+│
+ 
+└──
+ /admin
+ 
+    
+├
+──
+ 
+/dashboard
+ 
+    
+├
+──
+ /members
+ 
+    
+├
+──
+ /members/[id]
+ 
+    
+├
+──
+ /plans
+ 
+    
+├
+──
+ /branches
+ 
+    
+├
+──
+ /classes
+ 
+    
+├
+──
+ /trainers
+ 
+    
+├
+──
+ /payments
+ 
+    
+├
+──
+ /attendance
+ 
+    
+├
+──
+ /reports
+ 
+    
+└──
+ /settings
+ 
+13. State Management
+Use:
+●
+TanStack
+ Query for server state.
+●
+React Context only for lightweight global state.
+●
+URL query parameters for filters/pagination.
+●
+Local component state for forms/modals.
+Do not duplicate server data unnecessarily in a global Redux store.
+14. Caching
+Cache:
+●
+Branch directory
+●
+Branch details
+●
+Membership plans
+●
+Class schedules
+Do not blindly cache:
+●
+Payment status
+●
+Membership authorization
+●
+Check-in authorization
+Redis can also support:
+●
+Rate limiting
+●
+Background jobs
+●
+Short-lived OTPs
+●
+Idempotency keys
+15. Background Jobs
+Use Celery or RQ for:
+text
+ 
+send_payment_receipt
+ 
+send_membership_expiry_reminder
+ 
+send_class_reminder
+ 
+send_failed_payment_notification
+ 
+generate_monthly_report
+ 
+process_subscription_renewal
+ 
+send_freeze_decision
+ 
+Example:
+text
+ 
+Member membership expires in 7 days
+ 
+          
+↓
+ 
+Scheduled job
+ 
+          
+↓
+ 
+Notification service
+ 
+          
+↓
+ 
+Email/SMS/WhatsApp adapter
+ 
+16. File Storage
+Store user-uploaded images/documents in object storage, not MySQL.
+Example:
+text
+ 
+S3
+ ├
+──
+ members/
+ ├
+──
+ trainers/
+ ├
+──
+ branches/
+ ├
+──
+ invoices/
+ 
+└──
+ temporary/
+ 
+Database stores only the object URL/key.
+17. Security Architecture
+Authentication
+●
+Argon2 or 
+bcrypt
+ password hashing
+●
+Short-lived access token
+●
+Rotating refresh token
+●
+Secure cookie strategy where appropriate
+API
+●
+Request validation
+●
+Rate limiting
+●
+RBAC
+●
+Pagination limits
+●
+SQL injection protection through ORM/parameterization
+●
+Secure CORS policy
+●
+Security headers
+Payments
+●
+Webhook signature validation
+●
+Server-side verification
+●
+Idempotency
+●
+No card details stored
+Admin
+●
+Strong authentication
+●
+Optional MFA
+●
+Audit logs
+●
+Session/device monitoring
+18. Observability
+Implement:
+text
+ 
+Application logs
+ 
+       
+↓
+ 
+CloudWatch / centralized logging
+  
+Errors
+ 
+       
+↓
+ 
+Sentry or equivalent
+  
+Metrics
+ 
+       
+↓
+ 
+CloudWatch / Prometheus
+  
+Business analytics
+ 
+       
+↓
+ 
+Metabase
+ 
+Track:
+●
+API latency
+●
+Error rates
+●
+Payment failures
+●
+Webhook failures
+●
+Queue failures
+●
+Database connections
+●
+Active members
+●
+Revenue
+19. Testing Strategy
+Backend
+●
+Unit tests
+●
+Service tests
+●
+API integration tests
+●
+Database tests
+●
+Payment webhook tests
+●
+Authorization tests
+Frontend
+●
+Component tests
+●
+Form validation tests
+●
+API mocking
+●
+End-to-end tests
+E2E critical path
+text
+ 
+Register
+ 
+→
+ Select Branch
+ 
+→
+ Select Plan
+ 
+→
+ Checkout
+ 
+→
+ Test Payment
+ 
+→
+ Webhook
+ 
+→
+ Membership Active
+ 
+→
+ Login
+ 
+→
+ Dashboard
+ 
+Also test:
+●
+Failed payment
+●
+Duplicate webhook
+●
+Expired membership
+●
+Unauthorized branch access
+●
+Full class capacity
+●
+Class cancellation
+●
+Freeze approval
+2
+0
+. Environment Variables
+Example:
+text
+ 
+APP_ENV=production
+ 
+SECRET_KEY=
+ 
+JWT_SECRET_KEY=
+ 
+DATABASE_URL=
+ 
+REDIS_URL=
+  
+PAYSTACK_SECRET_KEY=
+ 
+PAYSTACK_PUBLIC_KEY=
+ 
+PAYSTACK_WEBHOOK_SECRET=
+  
+AWS_ACCESS_KEY_ID=
+ 
+AWS_SECRET_ACCESS_KEY=
+ 
+AWS_REGION=
+ 
+AWS_S3_BUCKET=
+  
+SMTP_HOST=
+ 
+SMTP_USER=
+ 
+SMTP_PASSWORD=
+ 
+Never commit .env files containing secrets.
+22. API Error Contract
+Use consistent errors:
+json
+ 
+{
+ 
+  "success": false,
+ 
+  "error": {
+ 
+    "code": "MEMBERSHIP_EXPIRED",
+ 
+    "message": "Your membership has expired."
+ 
+  },
+ 
+  "
+request
+_id
+": "req_123"
+ 
+}
+ 
+Success:
+json
+ 
+{
+ 
+  "success": true,
+ 
+  "data": {},
+ 
+  "meta": {}
+ 
+}
+ 
+23. Pagination Contract
+text
+ 
+GET /admin/
+members?page
+=1&page_size=20&search=john
+ 
+Response:
+json
+ 
+{
+ 
+  "success": true,
+ 
+  "data": [],
+ 
+  "meta": {
+ 
+    "page": 1,
+ 
+    "
+page
+_size
+": 20,
+ 
+    "total": 250,
+ 
+    "
+total
+_pages
+": 13
+ 
+  }
+ 
+}
+ 
+24. Architecture Decision
+Start as a modular monolith
+Do NOT begin with microservices.
+Recommended:
+text
+ 
+React
+ 
+ 
+       
+↓
+ 
+Flask Modular Monolith
+ 
+       
+↓
+ 
+MySQL + Redis
+ 
+       
+↓
+ 
+External providers
+ 
+Split services only when scale or team boundaries justify it.
+Potential future services:
+●
+Payment service
+●
+Notification service
+●
+Analytics service
+●
+Membership service
+●
+Identity service
+25. Development Sequence
+Sprint 1
+●
+Repository setup
+●
+Authentication
+●
+Database
+●
+RBAC
+Sprint 2
+●
+Branches
+●
+Plans
+●
+Member registration
+●
+Public website
+Sprint 3
+●
+Paystack
+●
+Checkout
+●
+Membership activation
+●
+Receipts
+Sprint 4
+●
+Member dashboard
+●
+Membership management
+●
+Payments
+Sprint 5
+●
+Classes
+●
+Booking
+●
+Attendance
+●
+QR check-in
+Sprint 6
+●
+Trainers
+●
+Personal training
+●
+Guest passes
+●
+Freeze workflow
+Sprint 7
+●
+Admin analytics
+●
+Reports
+●
+Notifications
+●
+Audit logs
+Sprint 8
+●
+Security hardening
+●
+Performance
+●
+E2E testing
+●
+Deployment
+●
+Monitoring
+26. Architectural Principles
+1.
+Business rules belong in backend services.
+2.
+React never determines payment success.
+3.
+Prices are database-driven.
+4.
+Every privileged operation is authorized.
+5.
+Payment webhooks are idempotent.
+6.
+Sensitive actions are audited.
+7.
+Large datasets are paginated.
+8.
+External providers are hidden behind adapters.
+9.
+The MVP remains a modular monolith.
+10.
+UI components are reusable and Figma-aligned.
+11.
+No proprietary 
+i
+-Fitness assets or copy should be copied.
+12.
+The system must support multiple branches and branch-specific rules from day one

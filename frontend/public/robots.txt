@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /membership
+Disallow: /class-schedule
+Disallow: /attendance
+Disallow: /guest-passes
+Disallow: /operations
+Disallow: /admin/
+Disallow: /billing
+Disallow: /reports
+
+Sitemap: https://slgymfit.alwaysdata.net/sitemap.xml
