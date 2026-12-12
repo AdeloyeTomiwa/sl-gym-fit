@@ -84,3 +84,29 @@ def test_production_configuration_accepts_external_services():
     app = create_app(SafeProduction)
     assert app.config['JWT_COOKIE_SECURE'] is True
     assert app.config['READINESS_REQUIRE_REDIS'] is True
+
+
+def _demo_production(database_uri, allow_sqlite):
+    class DemoProduction(ProductionConfig):
+        TESTING = True
+        MISSING_SECURITY_SECRETS = False
+        SECRET_KEY = 'a' * 48
+        JWT_SECRET_KEY = 'b' * 48
+        SQLALCHEMY_DATABASE_URI = database_uri
+        ALLOW_SQLITE_IN_PRODUCTION = allow_sqlite
+        PAYSTACK_ALLOW_MOCK = False
+        PAYSTACK_MODE = 'test'
+        PAYSTACK_SECRET_KEY = 'sk_test_example'
+        PAYSTACK_WEBHOOK_SECRET = 'webhook-secret'
+        PAYSTACK_CALLBACK_URL = 'https://gym.example/payment/verify'
+
+    return DemoProduction
+
+
+def test_production_accepts_absolute_sqlite_only_when_explicitly_allowed():
+    uri = 'sqlite:////srv/sl_gym/demo.db'
+    with pytest.raises(RuntimeError, match='must use MySQL'):
+        create_app(_demo_production(uri, False))
+    with pytest.raises(RuntimeError, match='must use MySQL'):
+        create_app(_demo_production('sqlite:///relative.db', True))
+    assert create_app(_demo_production(uri, True)).config['APP_ENV'] == 'production'

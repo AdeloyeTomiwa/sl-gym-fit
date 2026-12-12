@@ -111,7 +111,7 @@ export function MemberProfilePage() {
             </span>
             <input
               accept="image/jpeg,image/png,image/webp"
-              className="block w-full rounded-xl border border-slate-200 p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-violet-100 file:px-3 file:py-2 file:font-semibold file:text-violet-900"
+              className="block w-full rounded-xl border border-slate-200 p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--amber)] file:px-3 file:py-2 file:font-semibold file:text-[var(--amber-ink)]"
               disabled={busy}
               key={photoFile ? photoFile.name : 'empty-photo'}
               type="file"

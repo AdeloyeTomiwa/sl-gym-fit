@@ -13,9 +13,10 @@ export function LoadingState({ title, message }: Props) {
 export function EmptyState({ title, message, action }: Props) {
   return (
     <Card className="border-dashed text-center">
-      <span aria-hidden="true" className="mb-3 block text-2xl">
-        Not available
-      </span>
+      <span
+        aria-hidden="true"
+        className="mx-auto mb-4 block h-1 w-10 rounded-full bg-[var(--amber)]"
+      />
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="mt-2 text-sm text-slate-600">{message}</p>
       {action && <div className="mt-4">{action}</div>}

@@ -86,8 +86,8 @@ export function AuthPage({ mode }: { mode: Mode }) {
     <div className="public-auth-layout">
       <figure className="public-auth-photo">
         <img
-          src="/images/nigerian-strength-v2.webp"
-          alt="Black Nigerian woman strength training with dumbbells in a professional gym"
+          src="/images/strength-deadlift.webp"
+          alt="Athlete lifting a loaded barbell from the floor in a deadlift"
         />
         <figcaption>
           <strong>Your training, always within reach.</strong>

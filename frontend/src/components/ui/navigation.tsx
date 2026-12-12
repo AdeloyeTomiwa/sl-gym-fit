@@ -34,8 +34,8 @@ export function Navigation({
             cn(
               'inline-flex min-h-11 items-center rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition',
               isActive
-                ? 'border-[var(--brand-purple-700)] bg-[var(--brand-purple-700)] text-white'
-                : 'border-slate-300 bg-white/80 text-slate-700 hover:border-[var(--brand-purple-700)] hover:text-[var(--brand-purple-800)]',
+                ? 'border-[var(--purple)] bg-[var(--purple)] text-white'
+                : 'border-slate-300 bg-white/80 text-slate-700 hover:border-[var(--amber)] hover:text-[var(--amber-hot)]',
             )
           }
           key={link.to}

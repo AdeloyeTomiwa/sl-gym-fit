@@ -45,6 +45,11 @@ class Config:
     SECRET_KEY = os.getenv('SECRET_KEY') or secrets.token_urlsafe(48)
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY') or secrets.token_urlsafe(48)
     SQLALCHEMY_DATABASE_URI = database_uri_from_environment()
+    # Single-server demo hosting only (e.g. PythonAnywhere free plan). Requires an
+    # absolute sqlite:////path URL; MySQL remains the production default.
+    ALLOW_SQLITE_IN_PRODUCTION = (
+        os.getenv('ALLOW_SQLITE_IN_PRODUCTION', 'false').lower() == 'true'
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         'pool_pre_ping': True,

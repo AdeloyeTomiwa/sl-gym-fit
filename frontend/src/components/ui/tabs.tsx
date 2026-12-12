@@ -27,7 +27,7 @@ export function Tabs<T extends string>({
             className={cn(
               'rounded-xl px-3 py-2 text-sm font-medium transition',
               value === tab.value
-                ? 'bg-[var(--brand-purple-700)] text-white'
+                ? 'bg-[var(--purple)] text-white'
                 : 'text-slate-700 hover:bg-slate-100',
             )}
             key={tab.value}

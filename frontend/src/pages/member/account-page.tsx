@@ -411,7 +411,7 @@ function MemberAccountPage() {
           </div>
           {data.membership && (
             <div className="relative rounded-2xl bg-white/10 px-5 py-4">
-              <p className="text-xs uppercase tracking-wider text-slate-300">
+              <p className="text-xs uppercase tracking-wider text-violet-100">
                 Days remaining
               </p>
               <p className="mt-1 text-3xl font-semibold">

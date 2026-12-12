@@ -107,7 +107,7 @@ export function PlanCard({
         {plan.freeze_enabled && <li>Membership freeze available</li>}
       </ul>
       <Link
-        className="ds-link-button mt-auto bg-[var(--brand-purple-700)] text-white"
+        className="ds-link-button plan-card-action mt-auto"
         to={`/join?plan=${plan.id}`}
       >
         Choose {plan.name}

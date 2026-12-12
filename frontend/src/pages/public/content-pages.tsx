@@ -31,8 +31,8 @@ export function AboutPage() {
       <PageIntro
         eyebrow="About SL Gym/FIT"
         title="Fitness built around real life."
-        image="/images/nigerian-gym-interior-v2.webp"
-        imageAlt="Modern Lagos gym with strength equipment, timber finishes and tropical plants"
+        image="/images/gym-staff.webp"
+        imageAlt="Gym team member seated on a busy, modern training floor"
       >
         We are a Nigerian fitness community making coaching, gym equipment and
         consistent training easier to access.
@@ -53,10 +53,7 @@ export function AboutPage() {
           Our teams help first-timers and experienced athletes build routines
           they can sustain. You bring the goal; we help shape the next step.
         </Text>
-        <Link
-          className="ds-link-button mt-6 bg-white text-violet-950"
-          to="/plans"
-        >
+        <Link className="ds-link-button public-band-action mt-6" to="/plans">
           Find your plan
         </Link>
       </Card>
@@ -85,8 +82,8 @@ export function BranchDirectoryPage() {
       <PageIntro
         eyebrow="Find your gym"
         title="A stronger routine, close to home."
-        image="/images/nigerian-gym-reception-v2.webp"
-        imageAlt="Black Nigerian gym team member welcoming a member at reception"
+        image="/images/gym-reception.jpg"
+        imageAlt="Reception desk and fitness machines in a modern gym"
       >
         Search active branches, compare facilities and see what is happening
         nearby.
@@ -157,8 +154,8 @@ export function BranchDetailPage() {
       <PageIntro
         eyebrow={branch.city}
         title={branch.name}
-        image="/images/nigerian-gym-reception-v2.webp"
-        imageAlt="Black Nigerian gym team member welcoming a member at a modern reception"
+        image="/images/gym-interior.jpg"
+        imageAlt="Modern gym floor with strength and cardio equipment"
       >
         {branch.address ||
           'Visit us for a tour and a conversation about your goals.'}
@@ -238,8 +235,8 @@ export function PlansPage() {
       <PageIntro
         eyebrow="Memberships"
         title="Choose the pace that works for you."
-        image="/images/nigerian-cardio-v2.webp"
-        imageAlt="Black Nigerian members training on treadmills in a Lagos gym"
+        image="/images/cardio-treadmill.webp"
+        imageAlt="Woman training on a treadmill in a row of cardio machines"
       >
         Transparent naira pricing and practical benefits. Payment amount is
         always calculated by the server.
@@ -273,8 +270,8 @@ export function ClassesPage() {
       <PageIntro
         eyebrow="Group fitness"
         title="Move with energy. Leave stronger."
-        image="/images/nigerian-group-fitness-v2.webp"
-        imageAlt="Black Nigerian members taking part in a group fitness class"
+        image="/images/group-class.webp"
+        imageAlt="Woman leading a group fitness class in a brick-walled training studio"
       >
         Browse the live class timetable. Sign in to book when you find your
         session.
@@ -323,8 +320,8 @@ export function TrainersPage() {
       <PageIntro
         eyebrow="Expert support"
         title="Coaches who meet you where you are."
-        image="/images/nigerian-trainer-portrait-v2.webp"
-        imageAlt="Black Nigerian fitness coach resting after a training session"
+        image="/images/trainer-smile.webp"
+        imageAlt="Smiling personal trainer standing on a gym floor"
       >
         Find trainers by specialty and home branch, then talk with us about
         personal training.
@@ -387,8 +384,8 @@ export function PersonalTrainingPage() {
       <PageIntro
         eyebrow="Personal training"
         title="A plan built around your goal."
-        image="/images/nigerian-personal-training-v2.webp"
-        imageAlt="Black Nigerian trainer supporting a member during a dumbbell workout"
+        image="/images/personal-coaching.webp"
+        imageAlt="Coach guiding a woman through a seated dumbbell exercise"
       >
         One-to-one coaching for strength, confidence, performance and
         sustainable habits.
@@ -415,7 +412,7 @@ export function PersonalTrainingPage() {
           right coach.
         </Text>
         <Link
-          className="ds-link-button mt-6 bg-white text-violet-950"
+          className="ds-link-button public-band-action mt-6"
           to="/personal-training/book"
         >
           Book personal training
@@ -453,8 +450,8 @@ export function FaqPage() {
       <PageIntro
         eyebrow="Questions, answered"
         title="Everything you need before your first visit."
-        image="/images/nigerian-strength-v2.webp"
-        imageAlt="Black Nigerian woman strength training with dumbbells in a modern gym"
+        image="/images/strength-deadlift.webp"
+        imageAlt="Athlete lifting a loaded barbell from the floor in a deadlift"
       >
         Clear information for choosing a branch and membership.
       </PageIntro>
@@ -476,8 +473,8 @@ export function ContactPage() {
       <PageIntro
         eyebrow="Contact"
         title="Let’s find your next step."
-        image="/images/nigerian-gym-reception-v2.webp"
-        imageAlt="Black Nigerian gym team member welcoming a member at reception"
+        image="/images/gym-reception.jpg"
+        imageAlt="Reception desk and fitness machines in a modern gym"
       >
         Choose a branch, ask about plans or arrange a tour.
       </PageIntro>

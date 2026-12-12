@@ -12,34 +12,31 @@ const trainingPaths = [
   {
     title: 'Strength training',
     description: 'Build confidence with free weights and structured sessions.',
-    image: '/images/nigerian-strength-v2.webp',
-    imageAlt:
-      'Black Nigerian woman strength training with dumbbells in a Lagos gym',
+    image: '/images/strength-deadlift.webp',
+    imageAlt: 'Athlete lifting a loaded barbell from the floor in a deadlift',
     to: '/classes',
   },
   {
     title: 'Group fitness',
     description: 'Train with others in energetic coach-led classes.',
-    image: '/images/nigerian-group-fitness-v2.webp',
+    image: '/images/group-class.webp',
     imageAlt:
-      'Black Nigerian members taking part in a coach-led group fitness class',
+      'Woman leading a group fitness class in a brick-walled training studio',
     to: '/classes',
   },
   {
     title: 'Personal coaching',
     description: 'Get focused guidance shaped around your current level.',
-    image: '/images/nigerian-personal-training-v2.webp',
-    imageAlt:
-      'Black Nigerian trainer coaching a member through a dumbbell exercise',
+    image: '/images/personal-coaching.webp',
+    imageAlt: 'Coach guiding a woman through a seated dumbbell exercise',
     to: '/personal-training',
   },
   {
     title: 'Cardio training',
     description:
       'Build stamina with equipment and sessions that keep you moving.',
-    image: '/images/nigerian-cardio-v2.webp',
-    imageAlt:
-      'Black Nigerian members completing a treadmill workout in a bright gym',
+    image: '/images/cardio-treadmill.webp',
+    imageAlt: 'Woman training on a treadmill in a row of cardio machines',
     to: '/classes',
   },
 ]
@@ -83,8 +80,8 @@ export function LandingPage() {
         <figure className="home-hero-visual">
           <img
             className="home-hero-athlete"
-            src="/images/nigerian-strength-v2.webp"
-            alt="Black Nigerian woman strength training with dumbbells in a modern Lagos gym"
+            src="/images/hero-barbell.webp"
+            alt="Athlete gripping a loaded barbell in a graffiti-walled training gym"
             fetchPriority="high"
           />
           {startingPlan && (
@@ -212,8 +209,8 @@ export function LandingPage() {
 
           <section className="home-location-feature">
             <img
-              src="/images/nigerian-gym-interior-v2.webp"
-              alt="Modern Lagos gym interior with strength equipment, warm timber and tropical plants"
+              src="/images/gym-interior.jpg"
+              alt="Modern gym floor with strength and cardio equipment"
               loading="lazy"
             />
             <div>
@@ -288,8 +285,8 @@ export function LandingPage() {
 
       <section className="home-final-cta">
         <img
-          src="/images/nigerian-trainer-portrait-v2.webp"
-          alt="Black Nigerian fitness coach resting after a focused workout"
+          src="/images/trainer-smile.webp"
+          alt="Smiling personal trainer standing on a gym floor"
           loading="lazy"
         />
         <div>

@@ -195,7 +195,10 @@ def _validate_security_configuration(app: Flask) -> None:
     if app.config.get('APP_ENV') == 'production':
         production_problems = []
         database_uri = str(app.config.get('SQLALCHEMY_DATABASE_URI', ''))
-        if not database_uri.startswith('mysql+'):
+        sqlite_allowed = app.config.get('ALLOW_SQLITE_IN_PRODUCTION') and (
+            database_uri.startswith('sqlite:////')
+        )
+        if not (database_uri.startswith('mysql+') or sqlite_allowed):
             production_problems.append('SQLALCHEMY_DATABASE_URI must use MySQL')
         if app.config.get('PAYSTACK_ALLOW_MOCK'):
             production_problems.append('PAYSTACK_ALLOW_MOCK must be false')

@@ -10,8 +10,8 @@ describe('PageIntro', () => {
       <PageIntro
         eyebrow="Memberships"
         title="Choose your plan"
-        image="/images/nigerian-cardio-v2.webp"
-        imageAlt="Black Nigerian members training on treadmills in a Lagos gym"
+        image="/images/cardio-treadmill.webp"
+        imageAlt="Woman training on a treadmill in a row of cardio machines"
       >
         Compare the current membership options.
       </PageIntro>,
@@ -22,8 +22,8 @@ describe('PageIntro', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByAltText(
-        'Black Nigerian members training on treadmills in a Lagos gym',
+        'Woman training on a treadmill in a row of cardio machines',
       ),
-    ).toHaveAttribute('src', '/images/nigerian-cardio-v2.webp')
+    ).toHaveAttribute('src', '/images/cardio-treadmill.webp')
   })
 })

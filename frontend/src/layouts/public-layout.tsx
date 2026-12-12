@@ -18,7 +18,7 @@ const links = [
 export function PublicLayout() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="min-h-screen bg-[#f8f6ef]">
+    <div className="public-site">
       <a className="ds-skip" href="#main-content">
         Skip to content
       </a>
@@ -72,11 +72,11 @@ export function PublicLayout() {
       <footer className="public-footer">
         <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <Link className="public-logo text-white" to="/">
+            <Link className="public-logo" to="/">
               <img src="/brand/sl-gym-mark.png" alt="" />
               <BrandWordmark />
             </Link>
-            <p className="mt-4 max-w-sm text-violet-100">
+            <p className="public-footer-tagline mt-4 max-w-sm">
               Gym memberships, energetic classes and helpful coaches for
               stronger everyday living.
             </p>
@@ -107,7 +107,7 @@ export function PublicLayout() {
             <Link to="/refund-policy">Refund policy</Link>
           </div>
         </Container>
-        <Container className="border-t border-white/15 py-5 text-sm text-violet-100">
+        <Container className="public-footer-tagline border-t border-white/10 py-5 text-sm">
           © {new Date().getFullYear()} {brand.productName}. Built for movement
           in Nigeria.
         </Container>

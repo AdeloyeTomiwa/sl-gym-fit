@@ -15,7 +15,7 @@ export function Checkbox({
       <label className="flex items-start gap-3" htmlFor={fieldId}>
         <input
           {...props}
-          className="mt-1 size-4 accent-[var(--brand-purple-700)]"
+          className="mt-1 size-4 accent-[var(--amber)]"
           id={fieldId}
           type="checkbox"
           aria-invalid={!!error}

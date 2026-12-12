@@ -81,21 +81,18 @@ describe('LandingPage', () => {
     expect(screen.getByText('Led by Ada Coach · 18 places')).toBeInTheDocument()
     expect(screen.getAllByText('Abuja Central')).toHaveLength(2)
     const heroImage = screen.getByAltText(
-      'Black Nigerian woman strength training with dumbbells in a modern Lagos gym',
+      'Athlete gripping a loaded barbell in a graffiti-walled training gym',
     )
-    expect(heroImage).toHaveAttribute(
-      'src',
-      '/images/nigerian-strength-v2.webp',
-    )
+    expect(heroImage).toHaveAttribute('src', '/images/hero-barbell.webp')
     expect(heroImage).toHaveClass('home-hero-athlete')
     expect(
       screen.getByAltText(
-        'Modern Lagos gym interior with strength equipment, warm timber and tropical plants',
+        'Modern gym floor with strength and cardio equipment',
       ),
-    ).toHaveAttribute('src', '/images/nigerian-gym-interior-v2.webp')
+    ).toHaveAttribute('src', '/images/gym-interior.jpg')
     expect(
       screen.getByAltText(
-        'Black Nigerian trainer coaching a member through a dumbbell exercise',
+        'Coach guiding a woman through a seated dumbbell exercise',
       ),
     ).toHaveAttribute('loading', 'lazy')
   })

@@ -13,12 +13,12 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--brand-purple-700)] text-white hover:bg-[var(--brand-purple-800)] focus-visible:ring-[var(--brand-purple-300)]',
+    'bg-[var(--amber)] text-[var(--amber-ink)] hover:bg-[var(--amber-hot)] focus-visible:ring-[var(--amber-hot)]',
   secondary:
     'bg-white text-slate-900 border border-slate-300 hover:border-slate-500 hover:bg-slate-50 focus-visible:ring-slate-300',
   ghost:
     'bg-transparent text-slate-800 hover:bg-slate-100 focus-visible:ring-slate-300',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-300',
+  danger: 'bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-300',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -41,7 +41,7 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center rounded-xl font-semibold focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-55',
+        'inline-flex items-center justify-center rounded-xl font-bold active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-55',
         variantClasses[variant],
         sizeClasses[size],
         fullWidth && 'w-full',
