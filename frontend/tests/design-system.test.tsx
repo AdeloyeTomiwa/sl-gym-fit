@@ -124,7 +124,7 @@ describe('Design system behavior', () => {
       </MemoryRouter>,
     )
     expect(
-      screen.getByRole('navigation', { name: 'Public navigation' }),
+      screen.getByRole('navigation', { name: 'Main navigation' }),
     ).toBeInTheDocument()
     expect(
       screen.queryByRole('navigation', { name: 'Workspace navigation' }),

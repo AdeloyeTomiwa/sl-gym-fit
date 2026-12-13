@@ -1,20 +1,23 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { PageIntro } from './public-elements'
 
 describe('PageIntro', () => {
   it('renders meaningful page photography with accessible text', () => {
     render(
-      <PageIntro
-        eyebrow="Memberships"
-        title="Choose your plan"
-        image="/images/cardio-treadmill.webp"
-        imageAlt="Woman training on a treadmill in a row of cardio machines"
-      >
-        Compare the current membership options.
-      </PageIntro>,
+      <MemoryRouter initialEntries={['/plans']}>
+        <PageIntro
+          eyebrow="Memberships"
+          title="Choose your plan"
+          image="/images/plans-treadmill.webp"
+          imageAlt="Man running on a treadmill in a gym with punch bags behind him"
+        >
+          Compare the current membership options.
+        </PageIntro>
+      </MemoryRouter>,
     )
 
     expect(
@@ -22,8 +25,8 @@ describe('PageIntro', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByAltText(
-        'Woman training on a treadmill in a row of cardio machines',
+        'Man running on a treadmill in a gym with punch bags behind him',
       ),
-    ).toHaveAttribute('src', '/images/cardio-treadmill.webp')
+    ).toHaveAttribute('src', '/images/plans-treadmill.webp')
   })
 })

@@ -1,34 +1,35 @@
 # Public image sources
 
-The website stores local, compressed copies of the following photographs. They
-are used under the [Pexels license](https://www.pexels.com/license/), which
+The website stores local, compressed WebP copies of the following photographs.
+They are used under the [Pexels license](https://www.pexels.com/license/), which
 permits free website and application use and modification. Attribution is not
-required, but source records are retained here for traceability.
+required, but source records are kept here for traceability.
 
-| Local file                                     | Photographer      | Source                                                                                                                                 | Usage                               |
-| ---------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `frontend/public/images/gym-interior.jpg`      | Jason Morrison    | [Modern gym with workout equipment](https://www.pexels.com/photo/modern-gym-with-workout-equipment-28320723/)                          | Homepage hero and About page        |
-| `frontend/public/images/group-fitness.jpg`     | Andrea Piacquadio | [Group of women in a fitness class](https://www.pexels.com/photo/group-of-woman-in-yoga-class-866021/)                                 | Homepage and Classes page           |
-| `frontend/public/images/personal-training.jpg` | Ketut Subiyanto   | [Personal trainer helping a member](https://www.pexels.com/photo/personal-trainer-helping-woman-work-out-4854267/)                     | Homepage and Personal Training page |
-| `frontend/public/images/gym-reception.jpg`     | Max Vakhtbovych   | [Fitness machines and reception desk](https://www.pexels.com/photo/fitness-machines-and-reception-desk-in-modern-sports-club-7031717/) | Branch pages                        |
-| `frontend/public/images/cardio-training.jpg`   | Andrea Piacquadio | [Athlete using a treadmill](https://www.pexels.com/photo/strong-sportsman-using-treadmill-for-cardio-workout-in-gym-3888343/)          | Membership plans                    |
-| `frontend/public/images/athlete-portrait.jpg`  | Alef Morais       | [Focused athlete portrait](https://www.pexels.com/photo/focused-athlete-portrait-in-a-gym-setting-36085104/)                           | Trainer directory                   |
-| `frontend/public/images/strength-training.jpg` | sum sum           | [Group strength training](https://www.pexels.com/photo/intense-gym-workout-with-group-training-focus-38796265/)                        | FAQ and account entry screens       |
+Every photograph appears in exactly one place on the website (refreshed
+2026-12-13 for the yellow-and-purple redesign; all earlier images were removed).
 
-## Redesign photography (added 2026-12-12)
-
-Downloaded at 1920 px from Pexels and compressed to WebP. These replace the
-earlier AI-generated `nigerian-*-v2.webp` set, which has been removed.
-
-| Local file                                      | Photographer      | Source                                                                                                                                                             | Usage                               |
-| ----------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `frontend/public/images/hero-barbell.webp`      | Ketut Subiyanto   | [Man holding black barbell in the gym](https://www.pexels.com/photo/man-holding-black-barbell-in-the-gym-4720813/)                                                 | Homepage hero                       |
-| `frontend/public/images/strength-deadlift.webp` | Ketut Subiyanto   | [Determined man lifting a barbell](https://www.pexels.com/photo/determined-man-lifting-a-barbell-4720777/)                                                         | Strength path, FAQ, account screens |
-| `frontend/public/images/group-class.webp`       | Andrea Piacquadio | [Woman training with other sportswomen](https://www.pexels.com/photo/confident-fit-ethnic-woman-training-with-other-sportswomen-in-modern-fitness-studio-3775603/) | Group fitness path, Classes         |
-| `frontend/public/images/cardio-treadmill.webp`  | Andrea Piacquadio | [Woman in pink sports bra](https://www.pexels.com/photo/woman-in-pink-sports-bra-3776140/)                                                                         | Cardio path, Memberships            |
-| `frontend/public/images/personal-coaching.webp` | Julia Larson      | [Personal instructor helping woman with dumbbell](https://www.pexels.com/photo/personal-instructor-helping-woman-doing-exercises-with-dumbbell-6455920/)           | Coaching path, Personal Training    |
-| `frontend/public/images/trainer-smile.webp`     | Ushindi Namegabe  | [A man in black shirt smiling](https://www.pexels.com/photo/a-man-in-black-shirt-smiling-7203532/)                                                                 | Trainers, homepage closing section  |
-| `frontend/public/images/gym-staff.webp`         | Carbell Sarfo     | [Focused gym trainer in modern fitness center](https://www.pexels.com/photo/focused-gym-trainer-in-modern-fitness-center-36510744/)                                | About                               |
+| Local file                                         | Photographer          | Source                                                          | Usage                                     |
+| -------------------------------------------------- | --------------------- | --------------------------------------------------------------- | ----------------------------------------- |
+| `frontend/public/images/hero-training-ground.webp` | Ketut Subiyanto       | [Pexels photo 4720555](https://www.pexels.com/photo/4720555/)   | Homepage hero                             |
+| `frontend/public/images/program-strength.webp`     | Zeal Creative Studios | [Pexels photo 34043586](https://www.pexels.com/photo/34043586/) | Homepage: Strength programme              |
+| `frontend/public/images/program-boxing.webp`       | Ketut Subiyanto       | [Pexels photo 4804072](https://www.pexels.com/photo/4804072/)   | Homepage: Boxing & conditioning programme |
+| `frontend/public/images/program-coaching.webp`     | Julia Larson          | [Pexels photo 6455911](https://www.pexels.com/photo/6455911/)   | Homepage: Personal coaching programme     |
+| `frontend/public/images/program-cardio.webp`       | Julia Larson          | [Pexels photo 6456125](https://www.pexels.com/photo/6456125/)   | Homepage: Cardio programme                |
+| `frontend/public/images/why-conditioning.webp`     | Tima Miroshnichenko   | [Pexels photo 6390230](https://www.pexels.com/photo/6390230/)   | Homepage: Why SL Gym/FIT                  |
+| `frontend/public/images/community-energy.webp`     | Zeal Creative Studios | [Pexels photo 34043556](https://www.pexels.com/photo/34043556/) | Homepage: Community                       |
+| `frontend/public/images/location-floor.webp`       | Gleb Krasnoborov      | [Pexels photo 2628215](https://www.pexels.com/photo/2628215/)   | Homepage: Locations                       |
+| `frontend/public/images/cta-athlete.webp`          | photobydela           | [Pexels photo 33832201](https://www.pexels.com/photo/33832201/) | Homepage: Final call to action            |
+| `frontend/public/images/about-coach.webp`          | Julia Larson          | [Pexels photo 6456303](https://www.pexels.com/photo/6456303/)   | About page                                |
+| `frontend/public/images/branches-airbike.webp`     | Tima Miroshnichenko   | [Pexels photo 6389506](https://www.pexels.com/photo/6389506/)   | Locations directory                       |
+| `frontend/public/images/branch-rack.webp`          | photobydela           | [Pexels photo 33832199](https://www.pexels.com/photo/33832199/) | Location detail page                      |
+| `frontend/public/images/plans-treadmill.webp`      | Julia Larson          | [Pexels photo 6455851](https://www.pexels.com/photo/6455851/)   | Memberships page                          |
+| `frontend/public/images/classes-squat.webp`        | Andrea Piacquadio     | [Pexels photo 3775566](https://www.pexels.com/photo/3775566/)   | Classes page                              |
+| `frontend/public/images/trainers-coach.webp`       | Carbell Sarfo         | [Pexels photo 36510739](https://www.pexels.com/photo/36510739/) | Trainers page                             |
+| `frontend/public/images/pt-session.webp`           | Julia Larson          | [Pexels photo 6456323](https://www.pexels.com/photo/6456323/)   | Personal training page                    |
+| `frontend/public/images/faq-stretch.webp`          | Andrea Piacquadio     | [Pexels photo 3768593](https://www.pexels.com/photo/3768593/)   | FAQ page                                  |
+| `frontend/public/images/contact-member.webp`       | Antoni Shkraba        | [Pexels photo 5878697](https://www.pexels.com/photo/5878697/)   | Contact page                              |
+| `frontend/public/images/login-athlete.webp`        | photobydela           | [Pexels photo 33832204](https://www.pexels.com/photo/33832204/) | Log in screen                             |
+| `frontend/public/images/register-machine.webp`     | Zeal Creative Studios | [Pexels photo 34043589](https://www.pexels.com/photo/34043589/) | Create account screen                     |
 
 These images must not be presented as photographs of an actual SL Gym/FIT
 location, employee or member. Replace them with commissioned brand photography

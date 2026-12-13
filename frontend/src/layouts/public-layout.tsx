@@ -1,116 +1,221 @@
-﻿import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Container } from '../components/ui'
+﻿import { useEffect, useState, type ReactNode } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PublicBreadcrumbs } from '../components/seo'
 import { BrandWordmark } from '../components/brand-wordmark'
 import { brand } from '../config/branding'
+import {
+  ArrowIcon,
+  MailIcon,
+  MenuIcon,
+  PhoneIcon,
+  SparkleIcon,
+} from '../components/public/site-icons'
 
-const links = [
-  ['/branches', 'Branches'],
-  ['/plans', 'Memberships'],
+const primaryLinks = [
   ['/classes', 'Classes'],
+  ['/plans', 'Memberships'],
+  ['/branches', 'Locations'],
   ['/trainers', 'Trainers'],
   ['/personal-training', 'Personal training'],
   ['/about', 'About'],
+] as const
+
+const drawerExtras = [
   ['/faq', 'FAQ'],
   ['/contact', 'Contact'],
-]
-export function PublicLayout() {
-  const [open, setOpen] = useState(false)
+] as const
+
+function Logo({ onClick }: { onClick?: () => void }) {
   return (
-    <div className="public-site">
+    <Link className="site-logo" to="/" onClick={onClick}>
+      <img src="/brand/sl-gym-mark.png" alt="" width="44" height="44" />
+      <BrandWordmark />
+    </Link>
+  )
+}
+
+/** Simple light container for task pages such as the join flow. */
+export function PlainPublicPage({ children }: { children: ReactNode }) {
+  return (
+    <div className="site-plain">
+      <div className="site-wrap">
+        <PublicBreadcrumbs />
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function PublicLayout() {
+  const { pathname } = useLocation()
+  // The menu remembers the page it was opened on, so any navigation closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenOn(null)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const close = () => setOpen(false)
+
+  return (
+    <div className="site">
       <a className="ds-skip" href="#main-content">
         Skip to content
       </a>
-      <header className="public-header">
-        <Container className="flex items-center justify-between gap-5 py-4">
-          <Link className="public-logo" to="/" onClick={() => setOpen(false)}>
-            <img src="/brand/sl-gym-mark.png" alt="" />
-            <BrandWordmark />
-          </Link>
-          <button
-            className="public-menu"
-            aria-expanded={open}
-            aria-controls="public-menu"
-            onClick={() => setOpen(!open)}
-          >
-            Menu
-          </button>
-          <nav
-            id="public-menu"
-            className={`public-nav ${open ? 'is-open' : ''}`}
-            aria-label="Public navigation"
-          >
-            {links.map(([to, label]) => (
-              <NavLink key={to} to={to} onClick={() => setOpen(false)}>
+
+      <div className="site-topbar">
+        <div className="site-wrap site-topbar-inner">
+          <p>
+            <SparkleIcon />
+            Gym floor, group classes and personal coaching in Nigeria
+          </p>
+          <div>
+            <a href={`tel:${brand.contactPhoneHref}`}>
+              <PhoneIcon />
+              {brand.contactPhoneDisplay}
+            </a>
+            <Link to="/contact">Contact us</Link>
+          </div>
+        </div>
+      </div>
+
+      <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="site-wrap site-nav-inner">
+          <Logo onClick={close} />
+          <nav className="site-nav-links" aria-label="Main navigation">
+            {primaryLinks.map(([to, label]) => (
+              <NavLink key={to} to={to}>
                 {label}
               </NavLink>
             ))}
-            <Link
-              className="public-login"
-              to="/login"
-              onClick={() => setOpen(false)}
-            >
+          </nav>
+          <div className="site-nav-actions">
+            <Link className="site-nav-login" to="/login">
               Log in
             </Link>
-            <Link
-              className="public-join"
-              to="/plans"
-              onClick={() => setOpen(false)}
-            >
+            <Link className="site-btn site-btn-sm site-nav-join" to="/plans">
               Join now
             </Link>
-          </nav>
-        </Container>
+            <button
+              className="site-burger"
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-drawer"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen(!open)}
+            >
+              <MenuIcon open={open} />
+            </button>
+          </div>
+        </div>
       </header>
-      <main id="main-content" tabIndex={-1}>
-        <Container className="public-page">
-          <PublicBreadcrumbs />
-          <Outlet />
-        </Container>
+
+      <div
+        id="site-drawer"
+        className={`site-drawer ${open ? 'is-open' : ''}`}
+        hidden={!open}
+      >
+        <nav aria-label="Mobile navigation">
+          {[...primaryLinks, ...drawerExtras].map(([to, label], index) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={close}
+              style={{ animationDelay: `${index * 40}ms` }}
+            >
+              {label}
+              <ArrowIcon />
+            </NavLink>
+          ))}
+        </nav>
+        <div className="site-drawer-actions">
+          <Link className="site-btn" to="/plans" onClick={close}>
+            Join now
+          </Link>
+          <Link className="site-btn site-btn-ghost" to="/login" onClick={close}>
+            Member log in
+          </Link>
+        </div>
+      </div>
+
+      <main id="main-content" tabIndex={-1} className="site-main">
+        <Outlet />
       </main>
-      <footer className="public-footer">
-        <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div>
-            <Link className="public-logo" to="/">
-              <img src="/brand/sl-gym-mark.png" alt="" />
-              <BrandWordmark />
-            </Link>
-            <p className="public-footer-tagline mt-4 max-w-sm">
-              Gym memberships, energetic classes and helpful coaches for
-              stronger everyday living.
+
+      <footer className="site-footer">
+        <div className="site-wrap">
+          <div className="site-footer-grid">
+            <div className="site-footer-brand">
+              <Logo />
+              <p>
+                Gym memberships, energetic classes and supportive coaches for
+                stronger everyday living.
+              </p>
+              <a href={`tel:${brand.contactPhoneHref}`}>
+                <PhoneIcon />
+                {brand.contactPhoneDisplay}
+              </a>
+              <a href={`mailto:${brand.contactEmail}`}>
+                <MailIcon />
+                {brand.contactEmail}
+              </a>
+            </div>
+            <nav aria-label="Explore">
+              <h3>Explore</h3>
+              <Link to="/classes">Classes</Link>
+              <Link to="/plans">Memberships</Link>
+              <Link to="/branches">Locations</Link>
+              <Link to="/trainers">Trainers</Link>
+              <Link to="/personal-training">Personal training</Link>
+            </nav>
+            <nav aria-label="Support">
+              <h3>Support</h3>
+              <Link to="/about">About us</Link>
+              <Link to="/faq">FAQ</Link>
+              <Link to="/contact">Contact</Link>
+              <Link to="/login">Member login</Link>
+              <Link to="/register">Create an account</Link>
+            </nav>
+            <nav aria-label="Legal">
+              <h3>Legal</h3>
+              <Link to="/privacy">Privacy policy</Link>
+              <Link to="/terms">Terms and conditions</Link>
+              <Link to="/cookies">Cookie policy</Link>
+              <Link to="/refund-policy">Refund policy</Link>
+            </nav>
+          </div>
+
+          <p className="site-footer-mark" aria-hidden="true">
+            SL GYM<span>/FIT</span>
+          </p>
+
+          <div className="site-footer-base">
+            <p>
+              © {new Date().getFullYear()} {brand.productName}. Built for
+              movement in Nigeria.
             </p>
+            <a href="#main-content">Back to top ↑</a>
           </div>
-          <div>
-            <strong>Explore</strong>
-            <Link to="/branches">Branches</Link>
-            <Link to="/plans">Memberships</Link>
-            <Link to="/classes">Classes</Link>
-            <Link to="/trainers">Trainers</Link>
-          </div>
-          <div>
-            <strong>Support</strong>
-            <Link to="/faq">FAQ</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/login">Member login</Link>
-            <Link to="/register">Create an account</Link>
-            <a href={`tel:${brand.contactPhoneHref}`}>
-              {brand.contactPhoneDisplay}
-            </a>
-            <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
-          </div>
-          <div>
-            <strong>Legal</strong>
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/terms">Terms and conditions</Link>
-            <Link to="/cookies">Cookie policy</Link>
-            <Link to="/refund-policy">Refund policy</Link>
-          </div>
-        </Container>
-        <Container className="public-footer-tagline border-t border-white/10 py-5 text-sm">
-          © {new Date().getFullYear()} {brand.productName}. Built for movement
-          in Nigeria.
-        </Container>
+        </div>
       </footer>
     </div>
   )

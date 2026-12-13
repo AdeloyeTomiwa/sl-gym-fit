@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Heading, Text } from '../../components/ui'
+import { PageIntro } from '../../components/public/public-elements'
 import { brand } from '../../config/branding'
 
 const updated = '12 November 2026'
@@ -15,15 +15,13 @@ function LegalPage({
 }) {
   return (
     <article className="legal-page">
-      <header>
-        <Text tone="eyebrow">Legal information</Text>
-        <Heading level={1} className="mt-3">
-          {title}
-        </Heading>
-        <Text className="mt-4 max-w-3xl text-lg text-slate-600">{summary}</Text>
-        <p className="mt-3 text-sm text-slate-500">Last updated: {updated}</p>
-      </header>
-      <div className="legal-content">{children}</div>
+      <PageIntro eyebrow="Legal information" title={title}>
+        <p>{summary}</p>
+        <p className="legal-updated">Last updated: {updated}</p>
+      </PageIntro>
+      <div className="site-wrap site-section">
+        <div className="legal-content">{children}</div>
+      </div>
     </article>
   )
 }

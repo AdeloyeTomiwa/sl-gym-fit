@@ -65,7 +65,7 @@ describe('LandingPage', () => {
     vi.mocked(usePublicCatalog).mockReturnValue(catalogState)
   })
 
-  it('presents the Nigerian editorial homepage with live catalogue content', () => {
+  it('presents the redesigned homepage with live catalogue content', () => {
     render(
       <MemoryRouter>
         <LandingPage />
@@ -74,26 +74,45 @@ describe('LandingPage', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Stronger starts with showing up.',
+        level: 1,
+        name: 'Train hard. Live strong.',
       }),
     ).toBeInTheDocument()
     expect(screen.getByText('Strength Circuit')).toBeInTheDocument()
-    expect(screen.getByText('Led by Ada Coach · 18 places')).toBeInTheDocument()
+    expect(screen.getByText('Led by Ada Coach')).toBeInTheDocument()
+    expect(screen.getByText('18 places')).toBeInTheDocument()
     expect(screen.getAllByText('Abuja Central')).toHaveLength(2)
+    expect(screen.getByText('Memberships from')).toBeInTheDocument()
+
     const heroImage = screen.getByAltText(
-      'Athlete gripping a loaded barbell in a graffiti-walled training gym',
+      'Man holding a medicine ball in a deep squat on a large training floor',
     )
-    expect(heroImage).toHaveAttribute('src', '/images/hero-barbell.webp')
-    expect(heroImage).toHaveClass('home-hero-athlete')
+    expect(heroImage).toHaveAttribute(
+      'src',
+      '/images/hero-training-ground.webp',
+    )
     expect(
       screen.getByAltText(
-        'Modern gym floor with strength and cardio equipment',
+        'Members lifting on an open gym floor with racks and platforms',
       ),
-    ).toHaveAttribute('src', '/images/gym-interior.jpg')
+    ).toHaveAttribute('src', '/images/location-floor.webp')
     expect(
       screen.getByAltText(
-        'Coach guiding a woman through a seated dumbbell exercise',
+        'Coach encouraging a woman through a dumbbell exercise',
       ),
     ).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('never shows the same photograph twice on the homepage', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <LandingPage />
+      </MemoryRouter>,
+    )
+    const sources = [...container.querySelectorAll('img')].map((img) =>
+      img.getAttribute('src'),
+    )
+    expect(sources.length).toBeGreaterThanOrEqual(9)
+    expect(new Set(sources).size).toBe(sources.length)
   })
 })

@@ -1,62 +1,115 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Input, Select } from '../../components/ui'
 import {
-  Badge,
-  Card,
-  Grid,
-  Heading,
-  Input,
-  Select,
-  Text,
-  EmptyState,
-} from '../../components/ui'
-import {
+  ArrowLink,
   BranchCard,
+  ClassList,
+  CtaBand,
   PageIntro,
   PlanCard,
   PublicDataState,
+  SectionHeader,
+  SiteMessage,
+  TrainerCard,
 } from '../../components/public/public-elements'
+import {
+  ArrowIcon,
+  ClockIcon,
+  MailIcon,
+  PhoneIcon,
+  PinIcon,
+  SparkleIcon,
+} from '../../components/public/site-icons'
 import { usePublicCatalog } from '../../hooks/use-public-catalog'
 import { brand } from '../../config/branding'
 
-const benefits = [
-  'Friendly coaching without intimidation',
-  'Flexible plans priced in naira',
-  'Clean, well-equipped training spaces',
-  'Classes that fit real schedules',
+const values = [
+  {
+    title: 'Friendly coaching',
+    body: 'Trainers who explain, encourage and never make you feel out of place.',
+  },
+  {
+    title: 'Fair naira pricing',
+    body: 'Plans with clear benefits so you know exactly what you are paying for.',
+  },
+  {
+    title: 'Well-kept spaces',
+    body: 'Clean, well-equipped training floors that are ready when you arrive.',
+  },
+  {
+    title: 'Real schedules',
+    body: 'Classes and access options that fit around work, school and family.',
+  },
 ]
+
 export function AboutPage() {
   return (
     <>
       <PageIntro
         eyebrow="About SL Gym/FIT"
         title="Fitness built around real life."
-        image="/images/gym-staff.webp"
-        imageAlt="Gym team member seated on a busy, modern training floor"
+        image="/images/about-coach.webp"
+        imageAlt="Coach reaching out a hand to help a woman up from a training mat"
       >
-        We are a Nigerian fitness community making coaching, gym equipment and
-        consistent training easier to access.
+        We are a Nigerian fitness community making coaching, quality equipment
+        and consistent training easier to access.
       </PageIntro>
-      <Grid className="editorial-benefit-grid">
-        {benefits.map((item, index) => (
-          <Card className="editorial-number-card" key={item}>
-            <Text tone="eyebrow">0{index + 1}</Text>
-            <Heading level={3} className="mt-4">
-              {item}
-            </Heading>
-          </Card>
-        ))}
-      </Grid>
-      <Card className="public-band editorial-story-band">
-        <Heading level={2}>Progress feels better together.</Heading>
-        <Text className="mt-3 max-w-2xl">
-          Our teams help first-timers and experienced athletes build routines
-          they can sustain. You bring the goal; we help shape the next step.
-        </Text>
-        <Link className="ds-link-button public-band-action mt-6" to="/plans">
-          Find your plan
-        </Link>
-      </Card>
+
+      <section className="site-section">
+        <div className="site-wrap pg-story">
+          <p className="pg-story-quote" data-reveal>
+            You bring the goal. <span>We help shape the next step.</span>
+          </p>
+          <div data-reveal>
+            <p>
+              SL Gym/FIT started with a simple idea: training should feel
+              welcoming, organised and worth showing up for. Our teams support
+              first-timers and experienced athletes alike, helping each member
+              build a routine they can sustain.
+            </p>
+            <p>
+              From the gym floor to group classes and one-to-one coaching,
+              everything is set up so you can focus on the work and enjoy the
+              progress.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="site-section site-section-tint"
+        aria-labelledby="values-heading"
+      >
+        <div className="site-wrap">
+          <SectionHeader
+            kicker="What we stand for"
+            title="Four promises to every member."
+            id="values-heading"
+            align="center"
+          />
+          <ol className="pg-values">
+            {values.map((item, index) => (
+              <li key={item.title} data-reveal>
+                <span>0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div className="site-wrap site-section">
+        <CtaBand
+          title="Find the plan that fits you."
+          to="/plans"
+          action="See memberships"
+        >
+          Compare current memberships and start training at the branch closest
+          to you.
+        </CtaBand>
+      </div>
     </>
   )
 }
@@ -82,45 +135,48 @@ export function BranchDirectoryPage() {
       <PageIntro
         eyebrow="Find your gym"
         title="A stronger routine, close to home."
-        image="/images/gym-reception.jpg"
-        imageAlt="Reception desk and fitness machines in a modern gym"
+        image="/images/branches-airbike.webp"
+        imageAlt="Two people training on air bikes in a dim conditioning gym"
       >
-        Search active branches, compare facilities and see what is happening
+        Search our locations, compare facilities and see what is happening
         nearby.
       </PageIntro>
-      <div className="public-filter-panel grid gap-4 md:grid-cols-2">
-        <Input
-          label="Search branches"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          hint="Search by branch name, city or area."
-        />
-        <Select
-          label="City"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-        >
-          <option value="">All cities</option>
-          {cities.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </Select>
-      </div>
-      <PublicDataState loading={loading} error={error} onRetry={reload} />
-      {!loading &&
-        !error &&
-        (branches.length > 0 ? (
-          <Grid>
-            {branches.map((item) => (
-              <BranchCard key={item.id} branch={item} />
+      <section className="site-section">
+        <div className="site-wrap">
+          <div className="pg-filter">
+            <Input
+              label="Search locations"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              hint="Search by branch name, city or area."
+            />
+            <Select
+              label="City"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+            >
+              <option value="">All cities</option>
+              {cities.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </Select>
+          </div>
+          <PublicDataState loading={loading} error={error} onRetry={reload} />
+          {!loading &&
+            !error &&
+            (branches.length > 0 ? (
+              <div className="site-card-grid">
+                {branches.map((item) => (
+                  <BranchCard key={item.id} branch={item} />
+                ))}
+              </div>
+            ) : (
+              <SiteMessage title="No locations found">
+                Change the city or search term and try again.
+              </SiteMessage>
             ))}
-          </Grid>
-        ) : (
-          <EmptyState
-            title="No branches found"
-            message="Change the city or search term and try again."
-          />
-        ))}
+        </div>
+      </section>
     </>
   )
 }
@@ -130,14 +186,18 @@ export function BranchDetailPage() {
   const { data, loading, error, reload } = usePublicCatalog()
   const branch = data?.branches.find((item) => item.id === Number(id))
   if (loading || error)
-    return <PublicDataState loading={loading} error={error} onRetry={reload} />
+    return (
+      <div className="site-wrap site-section">
+        <PublicDataState loading={loading} error={error} onRetry={reload} />
+      </div>
+    )
   if (!branch)
     return (
       <PageIntro
-        eyebrow="Branch unavailable"
+        eyebrow="Location unavailable"
         title="We could not find that location."
       >
-        <Link to="/branches">Return to all branches</Link>
+        <ArrowLink to="/branches">Return to all locations</ArrowLink>
       </PageIntro>
     )
   const classes =
@@ -149,81 +209,120 @@ export function BranchDetailPage() {
       (item) =>
         item.branch_scope === 'all' || item.branch_ids.includes(branch.id),
     ) ?? []
+  const hours = Object.entries(branch.opening_hours)
   return (
     <>
       <PageIntro
         eyebrow={branch.city}
         title={branch.name}
-        image="/images/gym-interior.jpg"
-        imageAlt="Modern gym floor with strength and cardio equipment"
+        image="/images/branch-rack.webp"
+        imageAlt="Athlete seen from behind, training at a cable machine"
       >
         {branch.address ||
           'Visit us for a tour and a conversation about your goals.'}
       </PageIntro>
-      <Grid>
-        <Card>
-          <Heading level={3}>Opening hours</Heading>
-          {Object.entries(branch.opening_hours).length ? (
-            Object.entries(branch.opening_hours).map(([day, hours]) => (
-              <p className="mt-2 flex justify-between" key={day}>
-                <span>{day}</span>
-                <strong>{hours}</strong>
-              </p>
-            ))
-          ) : (
-            <Text tone="muted">Contact the branch for today’s hours.</Text>
-          )}
-        </Card>
-        <Card>
-          <Heading level={3}>Facilities</Heading>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {branch.facilities.length ? (
-              branch.facilities.map((item) => <Badge key={item}>{item}</Badge>)
+
+      <section className="site-section">
+        <div className="site-wrap pg-info-grid">
+          <article className="pg-info-card" data-reveal>
+            <span className="pg-info-icon">
+              <ClockIcon />
+            </span>
+            <h2>Opening hours</h2>
+            {hours.length ? (
+              <dl className="pg-hours">
+                {hours.map(([day, value]) => (
+                  <div key={day}>
+                    <dt>{day}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : (
-              <Text tone="muted">Facilities will be confirmed shortly.</Text>
+              <p>Contact the branch for today’s hours.</p>
             )}
+          </article>
+          <article className="pg-info-card" data-reveal>
+            <span className="pg-info-icon">
+              <PinIcon />
+            </span>
+            <h2>Facilities</h2>
+            {branch.facilities.length ? (
+              <ul className="site-tag-list">
+                {branch.facilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>Facilities will be confirmed shortly.</p>
+            )}
+            {branch.phone && (
+              <a className="site-btn site-btn-sm" href={`tel:${branch.phone}`}>
+                <PhoneIcon />
+                Call {branch.phone}
+              </a>
+            )}
+          </article>
+        </div>
+      </section>
+
+      {plans.length > 0 && (
+        <section
+          className="site-section site-section-tint"
+          aria-labelledby="branch-plans"
+        >
+          <div className="site-wrap">
+            <SectionHeader
+              kicker="Memberships"
+              title="Plans at this location."
+              id="branch-plans"
+            />
+            <div className="site-plan-grid">
+              {plans.map((item, i) => (
+                <PlanCard
+                  key={item.id}
+                  plan={item}
+                  featured={plans.length > 2 && i === 1}
+                />
+              ))}
+            </div>
           </div>
-          {branch.phone && (
-            <a
-              className="public-text-link mt-5 block"
-              href={`tel:${branch.phone}`}
-            >
-              Call {branch.phone}
-            </a>
+        </section>
+      )}
+
+      <section className="site-section" aria-labelledby="branch-classes">
+        <div className="site-wrap">
+          <SectionHeader
+            kicker="Timetable"
+            title="Upcoming classes."
+            id="branch-classes"
+          />
+          {classes.length > 0 ? (
+            <ClassList classes={classes.slice(0, 6)} />
+          ) : (
+            <SiteMessage title="No classes published yet">
+              New sessions for this location will appear here.
+            </SiteMessage>
           )}
-        </Card>
-      </Grid>
-      <section>
-        <Heading level={2}>Plans at this branch</Heading>
-        <Grid className="mt-6">
-          {plans.map((item, i) => (
-            <PlanCard key={item.id} plan={item} featured={i === 1} />
-          ))}
-        </Grid>
+        </div>
       </section>
-      <section>
-        <Heading level={2}>Upcoming classes</Heading>
-        <Grid className="mt-6">
-          {classes.slice(0, 6).map((item) => (
-            <Card className="editorial-class-card" key={item.id}>
-              <Heading level={3}>{item.title}</Heading>
-              <Text>{new Date(item.start_time).toLocaleString()}</Text>
-              <Text tone="muted">with {item.trainer_name}</Text>
-            </Card>
-          ))}
-        </Grid>
-      </section>
-      <section>
-        <Heading level={2}>Meet the team</Heading>
-        <Grid className="mt-6">
-          {trainers.map((item) => (
-            <Card className="editorial-trainer-card" key={item.id}>
-              <Heading level={3}>{item.name}</Heading>
-              <Text>{item.specialties.join(' · ')}</Text>
-            </Card>
-          ))}
-        </Grid>
-      </section>
+
+      {trainers.length > 0 && (
+        <section className="site-section" aria-labelledby="branch-team">
+          <div className="site-wrap">
+            <SectionHeader
+              kicker="Coaching team"
+              title="Meet the team."
+              id="branch-team"
+            />
+            <div className="site-card-grid">
+              {trainers.map((item) => (
+                <TrainerCard key={item.id} trainer={item} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }
@@ -235,30 +334,46 @@ export function PlansPage() {
       <PageIntro
         eyebrow="Memberships"
         title="Choose the pace that works for you."
-        image="/images/cardio-treadmill.webp"
-        imageAlt="Woman training on a treadmill in a row of cardio machines"
+        image="/images/plans-treadmill.webp"
+        imageAlt="Man running on a treadmill in a gym with punch bags behind him"
       >
-        Transparent naira pricing and practical benefits. Payment amount is
-        always calculated by the server.
+        Transparent naira pricing and practical benefits. Your payment amount is
+        always calculated securely by our server.
       </PageIntro>
-      <PublicDataState
-        loading={state.loading}
-        error={state.error}
-        onRetry={state.reload}
-      />
-      {state.data && state.data.plans.length > 0 && (
-        <Grid>
-          {state.data.plans.map((item, index) => (
-            <PlanCard key={item.id} plan={item} featured={index === 1} />
-          ))}
-        </Grid>
-      )}
-      {state.data && state.data.plans.length === 0 && (
-        <EmptyState
-          title="No memberships available"
-          message="Membership options will appear here when they are published."
-        />
-      )}
+      <section className="site-section">
+        <div className="site-wrap">
+          <PublicDataState
+            loading={state.loading}
+            error={state.error}
+            onRetry={state.reload}
+          />
+          {state.data && state.data.plans.length > 0 && (
+            <div className="site-plan-grid">
+              {state.data.plans.map((item, index) => (
+                <PlanCard
+                  key={item.id}
+                  plan={item}
+                  featured={state.data!.plans.length > 2 && index === 1}
+                />
+              ))}
+            </div>
+          )}
+          {state.data && state.data.plans.length === 0 && (
+            <SiteMessage title="No memberships available">
+              Membership options will appear here when they are published.
+            </SiteMessage>
+          )}
+        </div>
+      </section>
+      <div className="site-wrap site-section site-section-flush">
+        <CtaBand
+          title="Questions before you join?"
+          to="/faq"
+          action="Read the FAQ"
+        >
+          Find out about freezing, guest passes, branch access and payments.
+        </CtaBand>
+      </div>
     </>
   )
 }
@@ -270,45 +385,29 @@ export function ClassesPage() {
       <PageIntro
         eyebrow="Group fitness"
         title="Move with energy. Leave stronger."
-        image="/images/group-class.webp"
-        imageAlt="Woman leading a group fitness class in a brick-walled training studio"
+        image="/images/classes-squat.webp"
+        imageAlt="Group of women doing squats together in a bright brick-walled studio"
       >
-        Browse the live class timetable. Sign in to book when you find your
-        session.
+        Browse the live class timetable, then sign in to book your spot.
       </PageIntro>
-      <PublicDataState
-        loading={state.loading}
-        error={state.error}
-        onRetry={state.reload}
-      />
-      {state.data && state.data.classes.length > 0 ? (
-        <Grid>
-          {state.data.classes.map((item) => (
-            <Card className="editorial-class-card" key={item.id}>
-              <Text tone="eyebrow">{item.branch_name}</Text>
-              <Heading level={3} className="mt-3">
-                {item.title}
-              </Heading>
-              <Text className="mt-3">
-                {new Date(item.start_time).toLocaleString()}
-              </Text>
-              <Text tone="muted">
-                Coach {item.trainer_name} · {item.capacity} spaces
-              </Text>
-              <Link className="public-text-link mt-5 block" to="/login">
-                Sign in to book →
-              </Link>
-            </Card>
-          ))}
-        </Grid>
-      ) : (
-        state.data && (
-          <EmptyState
-            title="No classes scheduled"
-            message="New group sessions will appear here when the timetable is published."
+      <section className="site-section">
+        <div className="site-wrap">
+          <PublicDataState
+            loading={state.loading}
+            error={state.error}
+            onRetry={state.reload}
           />
-        )
-      )}
+          {state.data &&
+            (state.data.classes.length > 0 ? (
+              <ClassList classes={state.data.classes} />
+            ) : (
+              <SiteMessage title="No classes scheduled">
+                New group sessions will appear here when the timetable is
+                published.
+              </SiteMessage>
+            ))}
+        </div>
+      </section>
     </>
   )
 }
@@ -320,63 +419,53 @@ export function TrainersPage() {
       <PageIntro
         eyebrow="Expert support"
         title="Coaches who meet you where you are."
-        image="/images/trainer-smile.webp"
-        imageAlt="Smiling personal trainer standing on a gym floor"
+        image="/images/trainers-coach.webp"
+        imageAlt="Trainer seated on a bench in a busy, modern gym"
       >
-        Find trainers by specialty and home branch, then talk with us about
+        Find trainers by specialty and home branch, then talk to us about
         personal training.
       </PageIntro>
-      <PublicDataState
-        loading={state.loading}
-        error={state.error}
-        onRetry={state.reload}
-      />
-      {state.data && state.data.trainers.length > 0 ? (
-        <Grid>
-          {state.data.trainers.map((item) => (
-            <Card className="editorial-trainer-card" key={item.id}>
-              <div className="public-avatar" aria-hidden="true">
-                {item.name
-                  .split(' ')
-                  .map((word) => word[0])
-                  .slice(0, 2)
-                  .join('')}
-              </div>
-              <Heading level={3} className="mt-4">
-                {item.name}
-              </Heading>
-              <Text tone="muted">
-                {item.branch_name || 'Available across branches'}
-              </Text>
-              <Text className="mt-3">
-                {item.bio ||
-                  'Supportive coaching built around safe, steady progress.'}
-              </Text>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {item.specialties.map((tag) => (
-                  <Badge key={tag}>{tag}</Badge>
+      <section className="site-section">
+        <div className="site-wrap">
+          <PublicDataState
+            loading={state.loading}
+            error={state.error}
+            onRetry={state.reload}
+          />
+          {state.data &&
+            (state.data.trainers.length > 0 ? (
+              <div className="site-card-grid">
+                {state.data.trainers.map((item) => (
+                  <TrainerCard key={item.id} trainer={item} />
                 ))}
               </div>
-              {(item.availability?.length ?? 0) > 0 && (
-                <Text className="mt-4 text-sm" tone="muted">
-                  Published availability: {item.availability?.length} weekly
-                  slots
-                </Text>
-              )}
-            </Card>
-          ))}
-        </Grid>
-      ) : (
-        state.data && (
-          <EmptyState
-            title="No trainer profiles available"
-            message="Published trainer profiles will appear here."
-          />
-        )
-      )}
+            ) : (
+              <SiteMessage title="No trainer profiles yet">
+                Published trainer profiles will appear here.
+              </SiteMessage>
+            ))}
+        </div>
+      </section>
+      <div className="site-wrap site-section site-section-flush">
+        <CtaBand
+          title="Want one-to-one coaching?"
+          to="/personal-training"
+          action="Personal training"
+        >
+          Get a programme built around your goal, with a coach checking every
+          rep.
+        </CtaBand>
+      </div>
     </>
   )
 }
+
+const steps = [
+  ['Goal assessment', 'We talk through your goals, history and schedule.'],
+  ['Personal programme', 'Your coach builds a plan around your level.'],
+  ['Technique coaching', 'Every session focuses on safe, confident movement.'],
+  ['Progress reviews', 'Regular check-ins keep your plan moving forward.'],
+]
 
 export function PersonalTrainingPage() {
   return (
@@ -384,40 +473,40 @@ export function PersonalTrainingPage() {
       <PageIntro
         eyebrow="Personal training"
         title="A plan built around your goal."
-        image="/images/personal-coaching.webp"
-        imageAlt="Coach guiding a woman through a seated dumbbell exercise"
+        image="/images/pt-session.webp"
+        imageAlt="Trainer coaching a woman through a seated exercise in a gym"
       >
         One-to-one coaching for strength, confidence, performance and
         sustainable habits.
       </PageIntro>
-      <Grid className="editorial-steps-grid">
-        {[
-          'Goal assessment',
-          'Personal programme',
-          'Technique coaching',
-          'Progress reviews',
-        ].map((item, i) => (
-          <Card className="editorial-number-card" key={item}>
-            <Text tone="eyebrow">Step {i + 1}</Text>
-            <Heading level={3} className="mt-3">
-              {item}
-            </Heading>
-          </Card>
-        ))}
-      </Grid>
-      <Card className="public-band editorial-story-band">
-        <Heading level={2}>Start with a conversation.</Heading>
-        <Text className="mt-3">
-          Tell us your goal and preferred branch. We will connect you with the
-          right coach.
-        </Text>
-        <Link
-          className="ds-link-button public-band-action mt-6"
+      <section className="site-section" aria-labelledby="pt-steps">
+        <div className="site-wrap">
+          <SectionHeader
+            kicker="How it works"
+            title="Four steps to stronger."
+            id="pt-steps"
+          />
+          <ol className="pg-steps">
+            {steps.map(([title, body], i) => (
+              <li key={title} data-reveal>
+                <span>{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <div className="site-wrap site-section site-section-flush">
+        <CtaBand
+          title="Start with a conversation."
           to="/personal-training/book"
+          action="Book personal training"
         >
-          Book personal training
-        </Link>
-      </Card>
+          Tell us your goal and preferred branch and we will connect you with
+          the right coach.
+        </CtaBand>
+      </div>
     </>
   )
 }
@@ -444,25 +533,42 @@ const questions = [
     'The server verifies the amount, currency and payment reference before activating a membership.',
   ],
 ]
+
 export function FaqPage() {
   return (
     <>
       <PageIntro
         eyebrow="Questions, answered"
         title="Everything you need before your first visit."
-        image="/images/strength-deadlift.webp"
-        imageAlt="Athlete lifting a loaded barbell from the floor in a deadlift"
+        image="/images/faq-stretch.webp"
+        imageAlt="Woman resting against a gym ball on a studio floor"
       >
         Clear information for choosing a branch and membership.
       </PageIntro>
-      <div className="editorial-faq-list space-y-3">
-        {questions.map(([q, a]) => (
-          <details className="public-faq" key={q}>
-            <summary>{q}</summary>
-            <Text>{a}</Text>
-          </details>
-        ))}
-      </div>
+      <section className="site-section">
+        <div className="site-wrap pg-faq-grid">
+          <div className="pg-faq-list">
+            {questions.map(([q, a]) => (
+              <details className="pg-faq" key={q}>
+                <summary>
+                  {q}
+                  <span aria-hidden="true" />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+          <aside className="pg-faq-aside" data-reveal>
+            <SparkleIcon />
+            <h2>Still have a question?</h2>
+            <p>Our membership team is happy to help.</p>
+            <Link className="site-btn" to="/contact">
+              Contact us
+              <ArrowIcon />
+            </Link>
+          </aside>
+        </div>
+      </section>
     </>
   )
 }
@@ -473,46 +579,41 @@ export function ContactPage() {
       <PageIntro
         eyebrow="Contact"
         title="Let’s find your next step."
-        image="/images/gym-reception.jpg"
-        imageAlt="Reception desk and fitness machines in a modern gym"
+        image="/images/contact-member.webp"
+        imageAlt="Man in training clothes standing on a bright gym floor"
       >
         Choose a branch, ask about plans or arrange a tour.
       </PageIntro>
-      <Grid className="editorial-contact-grid">
-        <Card className="editorial-contact-card">
-          <Heading level={3}>Email us</Heading>
-          <a
-            className="public-text-link mt-3 block"
-            href={`mailto:${brand.contactEmail}`}
-          >
-            {brand.contactEmail}
-          </a>
-          <Text tone="muted" className="mt-2">
-            We aim to reply within one business day.
-          </Text>
-        </Card>
-        <Card className="editorial-contact-card">
-          <Heading level={3}>Call us</Heading>
-          <a
-            className="public-text-link mt-3 block"
-            href={`tel:${brand.contactPhoneHref}`}
-          >
-            {brand.contactPhoneDisplay}
-          </a>
-          <Text tone="muted" className="mt-2">
-            Speak with the membership team during branch opening hours.
-          </Text>
-        </Card>
-        <Card className="editorial-contact-card">
-          <Heading level={3}>Visit a gym</Heading>
-          <Text className="mt-3">
-            See facilities, meet the team and discuss the plan that fits you.
-          </Text>
-          <Link className="public-text-link mt-4 block" to="/branches">
-            Find a branch →
-          </Link>
-        </Card>
-      </Grid>
+      <section className="site-section">
+        <div className="site-wrap pg-contact-grid">
+          <article className="pg-contact-card" data-reveal>
+            <span className="pg-info-icon">
+              <MailIcon />
+            </span>
+            <h2>Email us</h2>
+            <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>
+            <p>We aim to reply within one business day.</p>
+          </article>
+          <article className="pg-contact-card" data-reveal>
+            <span className="pg-info-icon">
+              <PhoneIcon />
+            </span>
+            <h2>Call us</h2>
+            <a href={`tel:${brand.contactPhoneHref}`}>
+              {brand.contactPhoneDisplay}
+            </a>
+            <p>Speak with the membership team during opening hours.</p>
+          </article>
+          <article className="pg-contact-card" data-reveal>
+            <span className="pg-info-icon">
+              <PinIcon />
+            </span>
+            <h2>Visit a gym</h2>
+            <Link to="/branches">Find a location</Link>
+            <p>See the facilities, meet the team and discuss your plan.</p>
+          </article>
+        </div>
+      </section>
     </>
   )
 }

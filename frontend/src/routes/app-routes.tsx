@@ -4,7 +4,7 @@ import { AuthPage } from '../pages/public/auth-page'
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { AuthenticatedLayout } from '../layouts/authenticated-layout'
-import { PublicLayout } from '../layouts/public-layout'
+import { PlainPublicPage, PublicLayout } from '../layouts/public-layout'
 import { LandingPage } from '../pages/public/landing-page'
 import { RegistrationPage } from '../pages/public/registration-page'
 import { NotFoundPage } from '../pages/not-found-page'
@@ -184,8 +184,22 @@ export function AppRoutes() {
             <Route element={<TermsPage />} path="/terms" />
             <Route element={<CookiePolicyPage />} path="/cookies" />
             <Route element={<RefundPolicyPage />} path="/refund-policy" />
-            <Route element={<RegistrationJourneyPage />} path="/join" />
-            <Route element={<RegistrationPage />} path="/lead-registration" />
+            <Route
+              element={
+                <PlainPublicPage>
+                  <RegistrationJourneyPage />
+                </PlainPublicPage>
+              }
+              path="/join"
+            />
+            <Route
+              element={
+                <PlainPublicPage>
+                  <RegistrationPage />
+                </PlainPublicPage>
+              }
+              path="/lead-registration"
+            />
             <Route
               element={<AuthPage key="register" mode="register" />}
               path="/register"

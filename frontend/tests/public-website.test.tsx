@@ -82,36 +82,36 @@ function renderRoute(path: string) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('Public website', () => {
-  it('uses the editorial design across information and contact pages', async () => {
+  it('uses the new page designs across information and contact pages', async () => {
     renderRoute('/about')
     expect(
       await screen.findByRole('heading', {
         name: 'Fitness built around real life.',
       }),
     ).toBeInTheDocument()
-    expect(document.querySelector('.editorial-number-card')).toBeInTheDocument()
+    expect(document.querySelectorAll('.pg-values li')).toHaveLength(4)
 
     cleanup()
     renderRoute('/personal-training')
     await screen.findByRole('heading', {
       name: 'A plan built around your goal.',
     })
-    expect(document.querySelector('.editorial-steps-grid')).toBeInTheDocument()
+    expect(document.querySelectorAll('.pg-steps li')).toHaveLength(4)
 
     cleanup()
     renderRoute('/faq')
     await screen.findByRole('heading', {
       name: 'Everything you need before your first visit.',
     })
-    expect(document.querySelector('.editorial-faq-list')).toBeInTheDocument()
+    expect(document.querySelectorAll('details.pg-faq')).toHaveLength(5)
 
     cleanup()
     renderRoute('/contact')
     await screen.findByRole('heading', { name: 'Let’s find your next step.' })
-    expect(document.querySelectorAll('.editorial-contact-card')).toHaveLength(3)
+    expect(document.querySelectorAll('.pg-contact-card')).toHaveLength(3)
   })
 
-  it('uses editorial cards for live classes and trainers', async () => {
+  it('uses timetable rows and trainer cards for live data', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) =>
@@ -121,14 +121,12 @@ describe('Public website', () => {
 
     renderRoute('/classes')
     expect(await screen.findByText('Pulse HIIT')).toBeInTheDocument()
-    expect(document.querySelector('.editorial-class-card')).toBeInTheDocument()
+    expect(document.querySelector('.site-class-row')).toBeInTheDocument()
 
     cleanup()
     renderRoute('/trainers')
     expect(await screen.findByText('Amara Okeke')).toBeInTheDocument()
-    expect(
-      document.querySelector('.editorial-trainer-card'),
-    ).toBeInTheDocument()
+    expect(document.querySelector('.site-trainer-card')).toBeInTheDocument()
   })
 
   it('presents the redesigned homepage with real catalogue totals', async () => {
@@ -142,13 +140,14 @@ describe('Public website', () => {
     renderRoute('/')
 
     expect(
-      screen.getByRole('heading', { name: 'Stronger starts with showing up.' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Train hard. Live strong.',
+      }),
     ).toBeInTheDocument()
-    const totals = await screen.findByRole('region', {
-      name: 'Current gym catalogue',
-    })
+    const totals = await screen.findByLabelText('Current gym catalogue')
     expect(within(totals).getByText('2')).toBeInTheDocument()
-    expect(within(totals).getAllByText('1')).toHaveLength(3)
+    expect(within(totals).getAllByText('1')).toHaveLength(2)
     expect(
       screen.getByRole('link', { name: /Start your membership/ }),
     ).toHaveAttribute('href', '/plans')
@@ -162,8 +161,11 @@ describe('Public website', () => {
     )
 
     const marker = screen.getByText('Most popular')
-    expect(marker).toHaveClass('plan-featured-label')
-    expect(marker.closest('section')).toHaveClass('plan-card-featured')
+    expect(marker).toHaveClass('site-plan-flag')
+    expect(marker.closest('article')).toHaveClass(
+      'site-plan-card',
+      'is-featured',
+    )
   })
 
   it('loads live branch data and filters by city', async () => {

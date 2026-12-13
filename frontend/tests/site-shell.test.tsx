@@ -20,16 +20,18 @@ function renderPublicLayout(path = '/') {
 describe('Shared site shell', () => {
   it('opens and closes the mobile navigation and keeps every primary link usable', async () => {
     renderPublicLayout()
-    const menu = screen.getByRole('button', { name: 'Menu' })
+    const menu = screen.getByRole('button', { name: 'Open menu' })
 
     expect(menu).toHaveAttribute('aria-expanded', 'false')
+    expect(
+      screen.queryByRole('navigation', { name: 'Mobile navigation' }),
+    ).not.toBeInTheDocument()
     await userEvent.click(menu)
     expect(menu).toHaveAttribute('aria-expanded', 'true')
-
-    const navigation = screen.getByRole('navigation', {
-      name: 'Public navigation',
-    })
-    expect(navigation).toHaveClass('is-open')
+    expect(menu).toHaveAccessibleName('Close menu')
+    expect(
+      screen.getByRole('navigation', { name: 'Mobile navigation' }),
+    ).toBeVisible()
     expect(screen.getAllByRole('link', { name: /SL Gym/i })[0]).toHaveAttribute(
       'href',
       '/',
@@ -64,9 +66,11 @@ describe('Shared site shell', () => {
     expect(
       screen.getByText(new RegExp(`© ${new Date().getFullYear()} SL Gym/FIT`)),
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: '+2349138508336' }),
-    ).toHaveAttribute('href', 'tel:+2349138508336')
+    const phoneLinks = screen.getAllByRole('link', { name: '+2349138508336' })
+    expect(phoneLinks.length).toBeGreaterThan(0)
+    phoneLinks.forEach((link) =>
+      expect(link).toHaveAttribute('href', 'tel:+2349138508336'),
+    )
     expect(
       screen.getByRole('link', { name: 'adeloyeoluwatomiwa@gmail.com' }),
     ).toHaveAttribute('href', 'mailto:adeloyeoluwatomiwa@gmail.com')
