@@ -24,6 +24,7 @@ const programmes = [
     title: 'Strength',
     description: 'Barbells, racks and structured sessions to build power.',
     image: '/images/program-strength.webp',
+    focus: '50% 18%',
     imageAlt:
       'Woman in an orange vest holding a weighted bar across her shoulders',
     to: '/classes',
@@ -32,6 +33,7 @@ const programmes = [
     title: 'Boxing & conditioning',
     description: 'Bag work and circuits that sharpen fitness and focus.',
     image: '/images/program-boxing.webp',
+    focus: '80% 42%',
     imageAlt: 'Man striking a heavy punch bag in a bright gym',
     to: '/classes',
   },
@@ -39,6 +41,7 @@ const programmes = [
     title: 'Personal coaching',
     description: 'One-to-one guidance shaped around your current level.',
     image: '/images/program-coaching.webp',
+    focus: '78% 18%',
     imageAlt: 'Coach encouraging a woman through a dumbbell exercise',
     to: '/personal-training',
   },
@@ -46,6 +49,7 @@ const programmes = [
     title: 'Cardio',
     description: 'Machines and sessions that build stamina week by week.',
     image: '/images/program-cardio.webp',
+    focus: '86% 18%',
     imageAlt: 'Woman training on a cardio machine with a coach beside her',
     to: '/classes',
   },
@@ -197,7 +201,12 @@ export function LandingPage() {
                 key={item.title}
                 data-reveal
               >
-                <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  loading="lazy"
+                  style={{ objectPosition: item.focus }}
+                />
                 <span className="hp-programme-index">0{index + 1}</span>
                 <span className="hp-programme-body">
                   <strong>{item.title}</strong>
