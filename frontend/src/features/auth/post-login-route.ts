@@ -74,3 +74,12 @@ export function postLoginRoute(role: Role, requested?: string) {
   const rule = routeRoles.find(({ prefix }) => isRoute(requested, prefix))
   return rule?.roles.includes(role) ? requested : defaultRouteForRole(role)
 }
+
+const adminAreas = ['/operations', '/admin', '/members', '/billing', '/reports']
+
+/** Staff-only areas send signed-out visitors to the separate admin sign-in. */
+export function isAdminArea(pathname: string) {
+  return adminAreas.some(
+    (area) => pathname === area || pathname.startsWith(`${area}/`),
+  )
+}

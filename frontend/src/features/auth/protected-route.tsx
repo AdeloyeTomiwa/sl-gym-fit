@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { Button, ErrorState, LoadingState } from '../../components/ui'
 import { useAuth, type Role } from './auth-context'
+import { isAdminArea } from './post-login-route'
 
 export function ProtectedRoute({ roles }: { roles?: Role[] }) {
   const { user, loading, error, reload } = useAuth()
@@ -18,7 +19,7 @@ export function ProtectedRoute({ roles }: { roles?: Role[] }) {
   if (!user)
     return (
       <Navigate
-        to="/login"
+        to={isAdminArea(location.pathname) ? '/admin/login' : '/login'}
         replace
         state={{ from: location.pathname + location.search }}
       />

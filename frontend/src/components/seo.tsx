@@ -107,6 +107,7 @@ const publicSeo: Record<string, SeoEntry> = {
 }
 
 const privateTitles: Record<string, string> = {
+  '/admin/login': 'Admin Sign In',
   '/forgot-password': 'Password Recovery',
   '/reset-password': 'Reset Password',
   '/lead-registration': 'Lead Registration',

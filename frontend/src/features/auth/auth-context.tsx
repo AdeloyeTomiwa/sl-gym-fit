@@ -29,7 +29,11 @@ type Auth = {
   loading: boolean
   error: string
   reload: () => Promise<void>
-  login: (email: string, password: string) => Promise<Account>
+  login: (
+    email: string,
+    password: string,
+    portal?: 'member' | 'admin',
+  ) => Promise<Account>
   logout: () => Promise<void>
 }
 const AuthContext = createContext<Auth | null>(null)
@@ -85,8 +89,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       window.clearTimeout(timeout)
     }
   }, [session, reload])
-  async function login(email: string, password: string) {
-    const result = await fetchJson<{ user: Account }>('/auth/login', {
+  async function login(
+    email: string,
+    password: string,
+    portal: 'member' | 'admin' = 'member',
+  ) {
+    const endpoint = portal === 'admin' ? '/auth/admin/login' : '/auth/login'
+    const result = await fetchJson<{ user: Account }>(endpoint, {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     })

@@ -1,6 +1,7 @@
 import { AuthProvider } from '../features/auth/auth-context'
 import { ProtectedRoute } from '../features/auth/protected-route'
 import { AuthPage } from '../pages/public/auth-page'
+import { AdminLoginPage } from '../pages/admin/admin-login-page'
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { AuthenticatedLayout } from '../layouts/authenticated-layout'
@@ -166,6 +167,7 @@ export function AppRoutes() {
     <AuthProvider>
       <Suspense fallback={<div role="status">Loading page…</div>}>
         <Routes>
+          <Route element={<AdminLoginPage />} path="/admin/login" />
           <Route element={<PublicLayout />}>
             <Route element={<LandingPage />} path="/" />
             <Route element={<AboutPage />} path="/about" />

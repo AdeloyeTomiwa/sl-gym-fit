@@ -70,6 +70,9 @@ def register():
     return public_user(user), 201
 
 
+ADMIN_PORTAL_ROLES = frozenset({'super_admin', 'branch_manager', 'finance_admin'})
+
+
 @bp.post('/auth/login')
 def login():
     payload, error = load_or_400(LoginSchema(), request.get_json(silent=True) or {})
@@ -78,6 +81,31 @@ def login():
     user = authenticate_user(**payload)
     if user is None:
         return {'error': 'Invalid credentials'}, 401
+    return _issue_session(user)
+
+
+@bp.post('/auth/admin/login')
+def admin_login():
+    """Separate administrator sign-in: only staff roles ever receive a session here."""
+    payload, error = load_or_400(LoginSchema(), request.get_json(silent=True) or {})
+    if error:
+        return error
+    user = authenticate_user(**payload)
+    if user is None:
+        return {'error': 'Invalid credentials'}, 401
+    if user.role not in ADMIN_PORTAL_ROLES:
+        log_action(
+            'auth.admin_login_denied',
+            'user',
+            str(user.id),
+            actor_user_id=user.id,
+            metadata_json={'role': user.role},
+        )
+        return {'error': 'This account does not have administrator access.'}, 403
+    return _issue_session(user)
+
+
+def _issue_session(user):
     ip = client_ip()
     raw_agent = request.headers.get('User-Agent', '')
     agent = raw_agent.lower()

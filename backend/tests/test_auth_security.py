@@ -297,3 +297,28 @@ def test_payment_ownership_before_gateway_request(client, monkeypatch):
     assert client.post('/api/v1/payments/verify/private-ref', headers=headers).status_code == 404
     assert client.get('/api/v1/payments/receipt/private-ref', headers=headers).status_code == 404
     assert other.id != user.id
+
+
+def test_admin_login_only_issues_sessions_to_staff_roles(client):
+    member = account(client, 'member.only@example.com')
+    credentials = {'email': 'member.only@example.com', 'password': 'securepass123'}
+
+    denied = client.post('/api/v1/auth/admin/login', json=credentials)
+    assert denied.status_code == 403
+    assert 'access_token' not in (denied.get_json() or {})
+    assert 'Set-Cookie' not in denied.headers
+    assert AuthSession.query.filter_by(user_id=member.id).count() == 0
+    assert AuditLog.query.filter_by(action='auth.admin_login_denied').count() == 1
+
+    wrong = client.post(
+        '/api/v1/auth/admin/login',
+        json={**credentials, 'password': 'not-the-password'},
+    )
+    assert wrong.status_code == 401
+
+    member.role = 'super_admin'
+    db.session.commit()
+    allowed = client.post('/api/v1/auth/admin/login', json=credentials)
+    assert allowed.status_code == 200
+    assert allowed.get_json()['user']['role'] == 'super_admin'
+    assert 'access_token_cookie' in allowed.headers.get('Set-Cookie', '')
