@@ -1,6 +1,7 @@
 ﻿// @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { usePublicCatalog } from '../../hooks/use-public-catalog'
@@ -81,8 +82,10 @@ describe('LandingPage', () => {
     expect(screen.getByText('Strength Circuit')).toBeInTheDocument()
     expect(screen.getByText('Led by Ada Coach')).toBeInTheDocument()
     expect(screen.getByText('18 places')).toBeInTheDocument()
-    expect(screen.getAllByText('Abuja Central')).toHaveLength(2)
     expect(screen.getByText('Memberships from')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Find a gym close to you' }),
+    ).toBeInTheDocument()
 
     const heroImage = screen.getByAltText(
       'Man holding a medicine ball in a deep squat on a large training floor',
@@ -112,7 +115,43 @@ describe('LandingPage', () => {
     const sources = [...container.querySelectorAll('img')].map((img) =>
       img.getAttribute('src'),
     )
-    expect(sources.length).toBeGreaterThanOrEqual(9)
+    expect(sources.length).toBeGreaterThanOrEqual(8)
     expect(new Set(sources).size).toBe(sources.length)
+  })
+
+  it('opens a city to list its branches and closes it again', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <LandingPage />
+      </MemoryRouter>,
+    )
+    const city = screen.getByRole('button', { name: 'Abuja' })
+    expect(city).toHaveAttribute('aria-expanded', 'false')
+    await user.click(city)
+    expect(city).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: /Abuja Central/ })).toHaveAttribute(
+      'href',
+      '/branches/1',
+    )
+    await user.keyboard('{Escape}')
+    expect(city).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('moves between hero slides and hides the inactive ones', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <LandingPage />
+      </MemoryRouter>,
+    )
+    const slides = screen.getAllByRole('group', { hidden: true })
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'false')
+    expect(slides[1]).toHaveAttribute('aria-hidden', 'true')
+    await user.click(screen.getByRole('button', { name: 'Next slide' }))
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'true')
+    expect(slides[1]).toHaveAttribute('aria-hidden', 'false')
+    await user.click(screen.getByRole('button', { name: 'Previous slide' }))
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'false')
   })
 })

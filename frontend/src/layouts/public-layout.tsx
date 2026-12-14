@@ -8,7 +8,6 @@ import {
   MailIcon,
   MenuIcon,
   PhoneIcon,
-  SparkleIcon,
 } from '../components/public/site-icons'
 
 const primaryLinks = [
@@ -23,6 +22,12 @@ const primaryLinks = [
 const drawerExtras = [
   ['/faq', 'FAQ'],
   ['/contact', 'Contact'],
+] as const
+
+const openingHours = [
+  ['Mon – Fri', '5:30am – 10pm'],
+  ['Saturday', '7am – 8pm'],
+  ['Sunday', '8am – 6pm'],
 ] as const
 
 function Logo({ onClick }: { onClick?: () => void }) {
@@ -81,22 +86,6 @@ export function PublicLayout() {
       <a className="ds-skip" href="#main-content">
         Skip to content
       </a>
-
-      <div className="site-topbar">
-        <div className="site-wrap site-topbar-inner">
-          <p>
-            <SparkleIcon />
-            Gym floor, group classes and personal coaching in Nigeria
-          </p>
-          <div>
-            <a href={`tel:${brand.contactPhoneHref}`}>
-              <PhoneIcon />
-              {brand.contactPhoneDisplay}
-            </a>
-            <Link to="/contact">Contact us</Link>
-          </div>
-        </div>
-      </div>
 
       <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="site-wrap site-nav-inner">
@@ -167,8 +156,8 @@ export function PublicLayout() {
             <div className="site-footer-brand">
               <Logo />
               <p>
-                Gym memberships, energetic classes and supportive coaches for
-                stronger everyday living.
+                Gym memberships, coach-led classes and personal training for
+                stronger everyday living across Nigeria.
               </p>
               <a href={`tel:${brand.contactPhoneHref}`}>
                 <PhoneIcon />
@@ -179,41 +168,61 @@ export function PublicLayout() {
                 {brand.contactEmail}
               </a>
             </div>
-            <nav aria-label="Explore">
-              <h3>Explore</h3>
-              <Link to="/classes">Classes</Link>
-              <Link to="/plans">Memberships</Link>
+
+            <nav aria-label="Quick links">
+              <h3>Quick links</h3>
               <Link to="/branches">Locations</Link>
+              <Link to="/plans">Membership plans</Link>
+              <Link to="/classes">Class timetable</Link>
               <Link to="/trainers">Trainers</Link>
               <Link to="/personal-training">Personal training</Link>
-            </nav>
-            <nav aria-label="Support">
-              <h3>Support</h3>
               <Link to="/about">About us</Link>
               <Link to="/faq">FAQ</Link>
-              <Link to="/contact">Contact</Link>
-              <Link to="/login">Member login</Link>
-              <Link to="/register">Create an account</Link>
+              <Link to="/contact">Contact us</Link>
             </nav>
-            <nav aria-label="Legal">
-              <h3>Legal</h3>
-              <Link to="/privacy">Privacy policy</Link>
-              <Link to="/terms">Terms and conditions</Link>
-              <Link to="/cookies">Cookie policy</Link>
-              <Link to="/refund-policy">Refund policy</Link>
-            </nav>
-          </div>
 
-          <p className="site-footer-mark" aria-hidden="true">
-            SL GYM<span>/FIT</span>
-          </p>
+            <div className="site-footer-hours">
+              <h3>Opening hours</h3>
+              <dl>
+                {openingHours.map(([day, hours]) => (
+                  <div key={day}>
+                    <dt>{day}</dt>
+                    <dd>{hours}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>Hours can vary by branch. Check your branch page.</p>
+            </div>
+
+            <div className="site-footer-join">
+              <p className="site-footer-eyebrow">Ready when you are</p>
+              <h3>Start training today</h3>
+              <p>
+                Pick a plan, choose your home branch and set up your member
+                account in minutes.
+              </p>
+              <Link className="site-btn" to="/plans">
+                Join now
+                <ArrowIcon />
+              </Link>
+              <div className="site-footer-account">
+                <Link to="/login">Member login</Link>
+                <Link to="/register">Create an account</Link>
+              </div>
+            </div>
+          </div>
 
           <div className="site-footer-base">
             <p>
-              © {new Date().getFullYear()} {brand.productName}. Built for
-              movement in Nigeria.
+              © {new Date().getFullYear()} {brand.productName}. All rights
+              reserved.
             </p>
-            <a href="#main-content">Back to top ↑</a>
+            <nav aria-label="Legal">
+              <Link to="/privacy">Privacy policy</Link>
+              <Link to="/terms">Terms</Link>
+              <Link to="/cookies">Cookies</Link>
+              <Link to="/refund-policy">Refunds</Link>
+            </nav>
           </div>
         </div>
       </footer>

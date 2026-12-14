@@ -128,6 +128,32 @@ export function CheckIcon(props: IconProps) {
   )
 }
 
+export function ChevronIcon({
+  direction = 'down',
+  ...props
+}: IconProps & { direction?: 'down' | 'left' | 'right' }) {
+  const paths = {
+    down: 'm6 9 6 6 6-6',
+    left: 'm15 6-6 6 6 6',
+    right: 'm9 6 6 6-6 6',
+  }
+  return (
+    <Svg {...props}>
+      <path d={paths[direction]} />
+    </Svg>
+  )
+}
+
+export function StarBadgeIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="9" r="6" />
+      <path d="m12 6 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 8.3 11 8Z" />
+      <path d="M8.5 14 7 22l5-3 5 3-1.5-8" />
+    </Svg>
+  )
+}
+
 export function MenuIcon({ open, ...props }: IconProps & { open: boolean }) {
   return (
     <Svg {...props}>
