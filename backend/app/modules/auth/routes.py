@@ -70,7 +70,7 @@ def register():
     return public_user(user), 201
 
 
-ADMIN_PORTAL_ROLES = frozenset({'super_admin', 'branch_manager', 'finance_admin'})
+ADMIN_PORTAL_ROLES = frozenset({'super_admin', 'branch_manager', 'finance_admin', 'trainer'})
 
 
 @bp.post('/auth/login')

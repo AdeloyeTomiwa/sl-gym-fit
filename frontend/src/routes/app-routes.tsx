@@ -146,6 +146,11 @@ const AnnouncementsPage = lazy(() =>
     default: module.AnnouncementsPage,
   })),
 )
+const StaffPage = lazy(() =>
+  import('../pages/admin/staff-page').then((module) => ({
+    default: module.StaffPage,
+  })),
+)
 const AuditLogsPage = lazy(() =>
   import('../pages/admin/audit-logs-page').then((module) => ({
     default: module.AuditLogsPage,
@@ -248,6 +253,7 @@ export function AppRoutes() {
                   path="/admin/announcements"
                 />
                 <Route element={<AuditLogsPage />} path="/admin/audit-logs" />
+                <Route element={<StaffPage />} path="/admin/staff" />
               </Route>
               <Route
                 element={

@@ -9,7 +9,12 @@ import {
   postLoginRoute,
 } from '../../features/auth/post-login-route'
 
-const staffRoles: Role[] = ['super_admin', 'branch_manager', 'finance_admin']
+const staffRoles: Role[] = [
+  'super_admin',
+  'branch_manager',
+  'finance_admin',
+  'trainer',
+]
 
 const highlights = [
   'Members, memberships and freeze requests',

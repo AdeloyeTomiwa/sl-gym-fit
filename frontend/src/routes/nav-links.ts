@@ -17,5 +17,6 @@ export const appNavLinks = [
   { to: '/billing', label: 'Billing' },
   { to: '/reports', label: 'Reports' },
   { to: '/admin/announcements', label: 'Announcements' },
+  { to: '/admin/staff', label: 'Staff accounts' },
   { to: '/admin/audit-logs', label: 'Audit logs' },
 ]

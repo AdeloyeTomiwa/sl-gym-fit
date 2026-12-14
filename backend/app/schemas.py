@@ -118,6 +118,20 @@ class MembershipCreateSchema(Schema):
     plan_id = fields.Integer(required=True)
 
 
+class StaffCreateSchema(Schema):
+    class Meta:
+        unknown = EXCLUDE
+
+    full_name = fields.String(required=True, validate=validate.Length(min=2, max=120))
+    email = fields.Email(required=True, validate=validate.Length(max=255))
+    password = fields.String(required=True, validate=validate.Length(min=8, max=128))
+    role = fields.String(
+        required=True,
+        validate=validate.OneOf(['trainer', 'branch_manager', 'finance_admin', 'super_admin']),
+    )
+    branch_id = fields.Integer(allow_none=True, load_default=None)
+
+
 class AdminUserUpdateSchema(Schema):
     class Meta:
         unknown = EXCLUDE

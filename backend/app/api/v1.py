@@ -11,6 +11,7 @@ from app.schemas import (
     AttendanceSchema,
     AnnouncementSchema,
     AdminUserUpdateSchema,
+    StaffCreateSchema,
     AttendanceReportQuerySchema,
     BookingSchema,
     BranchUpdateSchema,
@@ -47,6 +48,7 @@ from app.services.attendance_service import (
 )
 from app.services.audit_service import audit_log_page, log_action
 from app.services.admin_user_service import serialize_user_access, update_user_access
+from app.services.staff_service import create_staff, list_staff, serialize_staff
 from app.services.authorization import role_required, require_branch, require_payment_access
 from app.services.booking_service import (
     booking_history,
@@ -938,6 +940,32 @@ def audit_logs():
         return audit_log_page(request.args)
     except ValueError as exc:
         return {'error': str(exc)}, 400
+
+
+@api_v1.get('/admin/staff')
+@role_required('super_admin')
+def admin_list_staff():
+    return {'items': list_staff()}
+
+
+@api_v1.post('/admin/staff')
+@role_required('super_admin')
+def admin_create_staff():
+    payload, error = load_or_400(StaffCreateSchema(), request.get_json(silent=True) or {})
+    if error:
+        return error
+    try:
+        user = create_staff(**payload)
+    except ValueError as exc:
+        return {'error': str(exc)}, 400
+    log_action(
+        'staff.created',
+        'user',
+        str(user.id),
+        current_user.id,
+        {'role': user.role, 'branch_id': payload.get('branch_id')},
+    )
+    return serialize_staff(user), 201
 
 
 @api_v1.patch('/admin/users/<int:user_id>')

@@ -17,6 +17,7 @@ const routeRoles: Array<{ prefix: string; roles: Role[] }> = [
     prefix: '/admin/announcements',
     roles: ['super_admin'],
   },
+  { prefix: '/admin/staff', roles: ['super_admin'] },
   {
     prefix: '/admin/audit-logs',
     roles: ['super_admin'],
@@ -75,7 +76,14 @@ export function postLoginRoute(role: Role, requested?: string) {
   return rule?.roles.includes(role) ? requested : defaultRouteForRole(role)
 }
 
-const adminAreas = ['/operations', '/admin', '/members', '/billing', '/reports']
+const adminAreas = [
+  '/operations',
+  '/admin',
+  '/members',
+  '/billing',
+  '/reports',
+  '/trainer',
+]
 
 /** Staff-only areas send signed-out visitors to the separate admin sign-in. */
 export function isAdminArea(pathname: string) {
