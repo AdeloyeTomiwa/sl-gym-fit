@@ -163,7 +163,11 @@ export function PlanCard({
         </li>
         <li>
           <CheckIcon />
-          {plan.guest_passes_per_month} guest passes monthly
+          {plan.guest_passes_per_month === 0
+            ? 'No guest passes'
+            : plan.guest_passes_per_month === 1
+              ? '1 guest pass monthly'
+              : `${plan.guest_passes_per_month} guest passes monthly`}
         </li>
         {plan.freeze_enabled && (
           <li>

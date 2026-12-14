@@ -207,7 +207,10 @@ export function RegistrationJourneyPage() {
                 </Text>
                 <Text tone="muted">
                   {item.booking_limit_per_week} classes weekly ·{' '}
-                  {item.guest_passes_per_month} guest passes
+                  {item.guest_passes_per_month}{' '}
+                  {item.guest_passes_per_month === 1
+                    ? 'guest pass'
+                    : 'guest passes'}
                 </Text>
                 <Button
                   className="mt-4"

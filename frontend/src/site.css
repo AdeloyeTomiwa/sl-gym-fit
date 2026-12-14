@@ -959,7 +959,7 @@
 /* Plans ------------------------------------------------------------- */
 .site-plan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 25rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 23rem));
   justify-content: center;
   align-items: stretch;
   gap: 1.5rem;
